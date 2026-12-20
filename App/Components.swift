@@ -55,6 +55,16 @@ enum Brand {
     static let ink = Color.primary
     static let background = Color(uiColor: .systemGroupedBackground)
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
+    static let action = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.62, green: 0.73, blue: 1, alpha: 1)
+            : UIColor(red: 0.21, green: 0.28, blue: 0.67, alpha: 1)
+    })
+    static let sunset = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 1, green: 0.67, blue: 0.45, alpha: 1)
+            : UIColor(red: 0.84, green: 0.31, blue: 0.19, alpha: 1)
+    })
 }
 
 /// Full scene with no side margins; only its top and bottom dissolve into the page.
@@ -114,14 +124,30 @@ struct Card<Content: View>: View {
 
 struct PrimaryButton: ButtonStyle {
     @Environment(\.isEnabled) private var enabled
+    @Environment(\.colorScheme) private var scheme
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.body, design: .rounded, weight: .semibold))
-            .frame(maxWidth: .infinity).padding(.vertical, 17)
-            .foregroundStyle(.white)
-            .background(Color(uiColor: .systemBlue).opacity(enabled ? (configuration.isPressed ? 0.7 : 1) : 0.4),
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity).padding(.vertical, 17).padding(.horizontal, 12)
+            .foregroundStyle(scheme == .dark ? Brand.oceanNight : .white)
+            .background(Brand.action.opacity(enabled ? (configuration.isPressed ? 0.7 : 1) : 0.4),
                         in: RoundedRectangle(cornerRadius: 18))
+            .contentShape(Rectangle())
             .opacity(enabled ? 1 : 0.6)
+    }
+}
+
+struct SupportButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label("Share problem", systemImage: "square.and.arrow.up")
+                .font(.subheadline).frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("share-problem")
     }
 }
 
@@ -147,4 +173,19 @@ struct ErrorMessage: View {
 func timeLabel(_ minute: Int) -> String {
     // Fixed 24-hour labels make midnight and the requested AM/PM windows unambiguous.
     String(format: "%02d:%02d", minute / 60, minute % 60)
+}
+
+// Preformat dates so a missing SwiftUI date placeholder never hides a deadline.
+// Use the same 24-hour clock throughout the app.
+func timeLabel(_ date: Date) -> String {
+    let parts = Calendar.autoupdatingCurrent.dateComponents([.hour, .minute], from: date)
+    return timeLabel((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
+}
+
+func changeLabel(_ date: Date) -> String {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.timeZone = .autoupdatingCurrent
+    formatter.dateFormat = "EEE, MMM d 'at' HH:mm"
+    return formatter.string(from: date)
 }

@@ -1,5 +1,6 @@
 import BlockingCore
 import DeviceActivity
+import ExtensionKit
 import ManagedSettings
 import SwiftUI
 
@@ -81,7 +82,7 @@ private struct TodayUsageView: View {
                 Text("Selected activity today")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(formattedDuration)
+                Text(summary.todayLabel)
                     .font(.system(.title, design: .rounded, weight: .semibold))
                     .monospacedDigit()
                 if summary.todayDuration == nil {
@@ -91,8 +92,8 @@ private struct TodayUsageView: View {
                 }
             } else {
                 HStack(spacing: 5) {
-                    Text("Total screen time")
-                    Text(formattedDuration).fontWeight(.semibold).monospacedDigit()
+                    Text("Total iPhone screen time")
+                    Text(summary.todayLabel).fontWeight(.semibold).monospacedDigit()
                 }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -103,11 +104,6 @@ private struct TodayUsageView: View {
         .foregroundStyle(.primary)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(Color.clear)
-    }
-
-    private var formattedDuration: String {
-        guard let duration = summary.todayDuration else { return "—" }
-        return Duration.seconds(duration).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 
     @ViewBuilder

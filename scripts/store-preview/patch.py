@@ -15,12 +15,22 @@ def patch(name, replacements):
     path.write_text(text)
 
 
-# Drop the simulator banner; the fixture stands in for an authorized iPhone.
-view = src / 'ContentView.swift'
+# Only copies in the preview target use the simulator's stand-in picker.
+view = src / 'SetupView.swift'
 view.write_text(re.sub(r'\n[ \t]*#if targetEnvironment\(simulator\)\n.*?#endif', '', view.read_text(), count=1, flags=re.S))
+patch('SetupView.swift', [
+    ('@State private var step: Step = .example', '@State private var step: Step = screen == "rules" ? .rules : .example'),
+])
+for name in ['SetupView.swift', 'Editors.swift']:
+    patch(name, [
+        ('FamilyActivitySelection(includeEntireCategory:', 'SampleChoice(includeEntireCategory:'),
+        ('.familyActivityPicker(', '.samplePicker('),
+        ('SelectionRows(selection: selection)', 'SampleRows(selection: selection)'),
+    ])
 
 patch('ContentView.swift', [
     ('Text(selection.summary)', 'Text(MockSelection.summary)'),
+    ('if let selection = model.selection {', 'if model.selection != nil {'),
     # A simulator selection has no real Screen Time tokens. Show the same report
     # views using explicit fixture values, preserving their layout and modifiers.
     ('if model.authorized, let selection = model.selection, !selection.isEmpty {',
@@ -30,9 +40,9 @@ patch('ContentView.swift', [
     ('at: context.date)', 'at: MockUsage.now)'),
     ("""        let calendar = Calendar.autoupdatingCurrent
         let today = usageDay
-        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today)!
+        let tomorrow = calendar.dateInterval(of: .day, for: today)!.end
         let interval = DateInterval(
-            start: calendar.date(byAdding: .day, value: -7, to: today)!,
+            start: calendar.startOfDay(for: calendar.date(byAdding: .day, value: -7, to: today)!),
             end: tomorrow)
 
         return VStack""", '        VStack'),
@@ -57,12 +67,3 @@ report_view = report[report.index('private struct TodayUsageView:'):]
     'import BlockingCore\nimport SwiftUI\n\n'
     + scope.group().replace('private enum', 'enum', 1) + '\n\n'
     + report_view.replace('private struct TodayUsageView:', 'struct TodayUsageView:', 1))
-patch('Editors.swift', [
-    ('''                    if selection.isEmpty {
-                        Text("Nothing selected").foregroundStyle(.secondary)
-                    } else {
-                        SelectionRows(selection: selection)
-                    }''', '                    MockSelection.rows'),
-    ('Text(selection.summary)', 'Text(MockSelection.summary)'),
-    ('.disabled(model.working || selection.isEmpty)', '.disabled(model.working)'),
-])

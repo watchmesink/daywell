@@ -4,11 +4,17 @@ public enum ProtectionCopy {
     public static func allowanceUsed(resetsAt reset: Date?, now: Date = Date(),
                                      calendar: Calendar = .autoupdatingCurrent,
                                      locale: Locale = .autoupdatingCurrent) -> String {
-        let explanation = "The daily allowance is used."
-        guard let reset, reset > now else { return explanation }
-        let today = calendar.startOfDay(for: now)
-        if reset == calendar.date(byAdding: .day, value: 1, to: today) {
-            return explanation + " It will reset at midnight."
+        guard let reset, reset > now else { return "The daily allowance is used." }
+        return "Daily limit reached. " + resetTime(resetsAt: reset, now: now, calendar: calendar, locale: locale)
+    }
+
+    public static func resetTime(resetsAt reset: Date?, now: Date = Date(),
+                                 calendar: Calendar = .autoupdatingCurrent,
+                                 locale: Locale = .autoupdatingCurrent) -> String {
+        guard let reset, reset > now else { return "Waiting for the next daily reset." }
+        if reset == calendar.dateInterval(of: .day, for: now)?.end,
+           calendar.component(.hour, from: reset) == 0, calendar.component(.minute, from: reset) == 0 {
+            return "Your limit resets at midnight."
         }
         let formatter = DateFormatter()
         formatter.locale = locale
@@ -16,6 +22,6 @@ public enum ProtectionCopy {
         formatter.timeZone = calendar.timeZone
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
-        return explanation + " It will reset on \(formatter.string(from: reset))."
+        return "Your limit resets on \(formatter.string(from: reset))."
     }
 }

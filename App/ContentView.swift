@@ -8,47 +8,65 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var sheet: EditorSheet?
     @State private var usageDay = Calendar.autoupdatingCurrent.startOfDay(for: .now)
-    @ScaledMetric(relativeTo: .body) private var selectedUsageHeight = 76
-    @ScaledMetric(relativeTo: .caption) private var totalUsageHeight = 48
+    @State private var reportRefreshID = UUID()
+    @State private var wasInBackground = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var selectedUsageHeight = 90
+    @ScaledMetric(relativeTo: .subheadline) private var totalUsageHeight = 56
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    #if targetEnvironment(simulator)
-                    inset {
-                        Label("Simulator preview · Blocking requires an iPhone.", systemImage: "iphone")
-                            .font(.caption).foregroundStyle(.secondary)
+            Group {
+                if model.loadFailed {
+                    ScrollView {
+                        inset {
+                            VStack(alignment: .leading, spacing: 18) {
+                                Text("Your rules couldn’t load").font(.title.bold())
+                                Text("Daywell has left your saved protection alone. Try again before changing your rules.")
+                                if let error = model.syncError { ErrorMessage(message: error) }
+                                Button("Try again") { Task { await model.refresh() } }.buttonStyle(PrimaryButton())
+                                SupportButton { sheet = .problem }
+                            }.padding(.top, 24)
+                        }
+                    }.background(Brand.background)
+                } else if model.hasSelection {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 22) {
+                            if let error = model.error ?? model.syncError { inset { ErrorMessage(message: error) } }
+                            dashboard
+                            if model.snapshot.hasPendingChanges { inset { pendingCard } }
+                            inset { footer }
+                        }
+                        .padding(.vertical, 24)
+                        .frame(maxWidth: .infinity)
                     }
-                    #endif
-                    if let error = model.error { inset { ErrorMessage(message: error) } }
-                    if let failure = model.document.lastError, failure != model.error { inset { ErrorMessage(message: failure) } }
-                    if model.hasSelection {
-                        dashboard
-                    } else {
-                        onboarding
+                    .background(Brand.background)
+                    .refreshable {
+                        await model.refresh()
+                        refreshUsageDay()
+                        reportRefreshID = UUID()
                     }
-                    if model.snapshot.hasPendingChanges { inset { pendingCard } }
-                    inset { footer }
+                } else {
+                    SetupView(sheet: $sheet)
                 }
-                .padding(.vertical, 24)
-                .frame(maxWidth: .infinity)
             }
-            .ignoresSafeArea(.container, edges: .horizontal)
-            .background(Brand.background)
             .toolbar(.hidden, for: .navigationBar)
-            .refreshable { await model.refresh() }
+            .onChange(of: model.hasSelection) { _, selected in
+                if !selected && sheet == .application { sheet = nil }
+            }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { refreshUsageDay() }
+                if phase == .background { wasInBackground = true }
+                if phase == .active {
+                    refreshUsageDay()
+                    // iOS can disconnect the remote report during suspension.
+                    // Do not reload on every foreground poll or system prompt.
+                    if wasInBackground { reportRefreshID = UUID(); wasInBackground = false }
+                }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
                 refreshUsageDay()
             }
-            .onChange(of: model.snapshot.cycles.first?.id) { _, _ in
-                // Foreground reconciliation also rotates the report's day if the
-                // significant-time notification was delayed or missed.
-                refreshUsageDay()
-            }
+            .onChange(of: model.snapshot.cycles.first?.id) { _, _ in refreshUsageDay() }
             .sheet(item: $sheet) { editor in
                 switch editor {
                 case .application: ApplicationEditor()
@@ -67,42 +85,6 @@ struct ContentView: View {
             .frame(maxWidth: .infinity)
     }
 
-    private var onboarding: some View {
-        VStack(alignment: .leading, spacing: 26) {
-            VStack(alignment: .leading, spacing: 0) {
-                OceanSunsetBackdrop()
-                inset {
-                    Text("A little more room\nin your day.")
-                        .font(.system(size: 38, weight: .semibold, design: .rounded)).tracking(-1.4)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.top, -24)
-            }
-            inset {
-                VStack(alignment: .leading, spacing: 26) {
-                    Text("Set your boundaries once. Daywell keeps them in place, with no skip button when a block is active.")
-                        .foregroundStyle(.secondary).font(.body).lineSpacing(4)
-                    VStack(alignment: .leading, spacing: 12) {
-                        Button {
-                            if model.authorized { sheet = .application }
-                            else { Task { await model.authorize() } }
-                        } label: {
-                            HStack {
-                                if model.working { ProgressView().tint(.white) }
-                                Text(model.authorized ? "Choose what to block" : "Continue")
-                                Image(systemName: "arrow.right")
-                            }
-                        }
-                        .buttonStyle(PrimaryButton()).disabled(model.working)
-                        Text("Choose apps, categories, and websites to block. Your rules apply to everything selected, and your choices and usage stay on your device.")
-                            .font(.caption).foregroundStyle(.secondary).lineSpacing(3)
-                    }
-                    rulesCard()
-                }
-            }
-        }
-    }
-
     private var dashboard: some View {
         VStack(alignment: .leading, spacing: 22) {
             if !model.authorized {
@@ -111,17 +93,18 @@ struct ContentView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Label("Protection needs access", systemImage: "exclamationmark.shield")
                                 .font(.headline)
-                            Text("Screen Time access is off. Your saved rules remain, but iOS cannot enforce them until you enable access again.")
+                            Text(model.accessIssue ?? "Your saved rules are here. Allow Screen Time access again so iOS can apply them.")
                                 .font(.subheadline).foregroundStyle(.secondary)
                             Button("Continue") { Task { await model.authorize() } }
                                 .buttonStyle(PrimaryButton()).disabled(model.working)
                         }
                     }
                 }
+            } else {
+                statusCard
             }
-            statusCard
             inset { appCard() }
-            inset { rulesCard() }
+            inset { RulesCard(sheet: $sheet) }
         }
     }
 
@@ -148,48 +131,70 @@ struct ContentView: View {
     }
 
     private func statusSummary(_ decision: ShieldDecision, at now: Date) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Label(model.authorized ? (decision.isBlocked ? "BLOCK ACTIVE" : model.hasRules ? "TIME AVAILABLE" : "NO RULES SET") : "ACCESS NEEDED",
-                  systemImage: model.authorized ? (decision.isBlocked ? "lock.fill" : "checkmark.circle.fill") : "exclamationmark.circle")
+        VStack(alignment: .leading, spacing: 10) {
+            Label(decision.isBlocked ? "BLOCK ACTIVE" : model.hasRules ? "RULES ACTIVE" : "NO RULES SET",
+                  systemImage: decision.isBlocked ? "lock.fill" : "checkmark.circle.fill")
                 .font(.system(.caption, design: .rounded, weight: .bold)).tracking(1)
-            Text(!model.authorized ? "Reconnect\nto your routine." : decision.isBlocked ? "A moment\naway from the screen." : model.hasRules ? "Enjoy your time.\nKeep your limits." : "Make room\nfor your day.")
-                .font(.system(size: 34, weight: .semibold, design: .rounded)).tracking(-1)
+            Group {
+                if decision.budgetExhausted {
+                    Text("Daily limit reached")
+                } else if let next = decision.nextScheduleTransition {
+                    Text(decision.scheduled ? "Block ends at \(timeLabel(next))" : "Next block at \(timeLabel(next))")
+                } else if decision.scheduled {
+                    Text("Blocked all day")
+                } else {
+                    Text(model.hasRules ? "Daily limit active" : "Choose your first rule")
+                }
+            }
+            .font(.system(.largeTitle, design: .rounded, weight: .semibold)).tracking(-1)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
             if decision.budgetExhausted {
-                Text(ProtectionCopy.allowanceUsed(resetsAt: decision.budgetResetsAt, now: now)).font(.subheadline)
-            } else if let next = decision.nextScheduleTransition {
-                Text(decision.scheduled ? "Scheduled block ends at \(next, style: .time)." : "Next scheduled block at \(next, style: .time).")
-                    .font(.subheadline)
-            } else {
-                Text(decision.scheduled ? "Your overlapping schedules cover the whole day." : model.hasRules ? "Your daily allowance keeps you on track." : "Add a rule below to start protecting your time.")
-                    .font(.subheadline)
+                Text(ProtectionCopy.resetTime(resetsAt: decision.budgetResetsAt, now: now)).font(.subheadline)
+                if decision.scheduled {
+                    if let end = decision.nextScheduleTransition {
+                        Text("A scheduled block also runs until \(timeLabel(end)).").font(.subheadline)
+                    } else {
+                        Text("Your daily blocks cover the whole day.").font(.subheadline)
+                    }
+                }
+            } else if !model.hasRules {
+                Text("Nothing is blocked. Add a daily limit or a schedule below.").font(.subheadline)
+            } else if let minutes = model.snapshot.policy.dailyLimitMinutes {
+                Text("Your selection shares \(minutes) min a day.").font(.subheadline)
             }
         }
     }
 
     private func appCard() -> some View {
         Card(padding: 16) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    SectionHeading(title: "Blocked activity")
+            Button { sheet = .application } label: {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        SectionHeading(title: "Your selection")
+                        if let selection = model.selection {
+                            Text(selection.summary).font(.subheadline)
+                        } else {
+                            Label("Selected activity unavailable", systemImage: "exclamationmark.triangle")
+                        }
+                    }
                     Spacer()
-                    Button("Change") { sheet = .application }.font(.subheadline)
-                        .disabled(!model.authorized || model.working)
-                }
-                if let selection = model.selection {
-                    Text(selection.summary).font(.caption).foregroundStyle(.secondary)
-                } else {
-                    Label("Selected activity unavailable", systemImage: "exclamationmark.triangle")
-                }
+                    Text("Change").font(.subheadline).foregroundStyle(Brand.action)
+                }.frame(minHeight: 44).contentShape(Rectangle())
             }
+            .multilineTextAlignment(.leading)
+            .buttonStyle(.plain)
+            .disabled(!model.authorized || model.working)
+            .accessibilityIdentifier("edit-application")
         }
     }
 
     private func usageReports(selection: FamilyActivitySelection) -> some View {
         let calendar = Calendar.autoupdatingCurrent
         let today = usageDay
-        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today)!
+        let tomorrow = calendar.dateInterval(of: .day, for: today)!.end
         let interval = DateInterval(
-            start: calendar.date(byAdding: .day, value: -7, to: today)!,
+            start: calendar.startOfDay(for: calendar.date(byAdding: .day, value: -7, to: today)!),
             end: tomorrow)
 
         return VStack(alignment: .leading, spacing: 4) {
@@ -197,14 +202,16 @@ struct ContentView: View {
                 segment: .daily(during: DateInterval(start: today, end: tomorrow)),
                 applications: selection.applicationTokens, categories: selection.categoryTokens,
                 webDomains: selection.webDomainTokens))
-                .frame(height: selectedUsageHeight)
+                .frame(height: selectedUsageHeight * (typeSize.isAccessibilitySize ? 1.65 : 1))
             DeviceActivityReport(.daywellTotalToday, filter: DeviceActivityFilter(
                 segment: .daily(during: interval)))
-                .frame(height: totalUsageHeight)
+                .frame(height: totalUsageHeight * (typeSize.isAccessibilitySize ? 2.4 : 1))
         }
         // Read-only extension hosts must not capture swipes from the dashboard.
         .allowsHitTesting(false)
         .id(model.snapshot.generation)
+        .id(usageDay)
+        .id(reportRefreshID)
     }
 
     private func refreshUsageDay() {
@@ -212,73 +219,16 @@ struct ContentView: View {
         if usageDay != today { usageDay = today }
     }
 
-    private func rulesCard() -> some View {
-        let windows = model.snapshot.policy.windows
-        let allowance = model.snapshot.policy.dailyLimitMinutes
-        return Card {
-            VStack(alignment: .leading, spacing: 18) {
-                if !windows.isEmpty {
-                    HStack {
-                        SectionHeading(title: "Daily blocks")
-                        Spacer()
-                        Button("Edit") { sheet = .schedule }.font(.subheadline)
-                    }
-                    ForEach(windows) { window in
-                        routineRow(window.startMinute < 720 ? "sun.max" : "moon", "Every day",
-                                   "\(timeLabel(window.startMinute)) – \(timeLabel(window.endMinute))")
-                    }
-                }
-                if !windows.isEmpty && allowance != nil { Divider() }
-                if let minutes = allowance {
-                    HStack {
-                        SectionHeading(title: "Shared daily allowance")
-                        Spacer()
-                        Button("Edit") { sheet = .limit }.font(.subheadline)
-                    }
-                    HStack(alignment: .firstTextBaseline, spacing: 7) {
-                        Text(String(minutes))
-                            .font(.system(size: 36, weight: .semibold, design: .rounded)).monospacedDigit()
-                        Text("min / day").foregroundStyle(.secondary)
-                    }
-                    Text(model.hasSelection
-                         ? "Time in selected apps, categories, and websites adds up. Increases or removal take effect tomorrow."
-                         : "Time in selected apps, categories, and websites adds up. You can change or remove this rule before activation.")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                if windows.isEmpty && allowance == nil {
-                    SectionHeading(title: "Your rules")
-                    Text("Choose daily blocks, a shared allowance, or both.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                }
-                if windows.isEmpty || allowance == nil {
-                    VStack(alignment: .leading, spacing: 14) {
-                        if windows.isEmpty {
-                            Button { sheet = .schedule } label: {
-                                Label("Add daily blocks", systemImage: "plus.circle")
-                            }
-                        }
-                        if allowance == nil {
-                            Button { sheet = .limit } label: {
-                                Label("Add daily allowance", systemImage: "plus.circle")
-                            }
-                        }
-                    }.font(.subheadline)
-                }
-            }
-            .disabled((model.hasSelection && !model.authorized) || model.working)
-        }
-    }
-
     private var pendingCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 12) {
                 SectionHeading(title: "Upcoming changes")
                 if let pending = model.snapshot.pendingLimit {
-                    Text("Now: " + (model.snapshot.policy.dailyLimitMinutes.map { "\($0) minutes per day" } ?? "No daily allowance"))
+                    Text("Now: " + (model.snapshot.policy.dailyLimitMinutes.map { "\($0) minutes per day" } ?? "No daily limit"))
                         .font(.caption).foregroundStyle(.secondary)
-                    Label(pending.minutes.map { "New allowance: \($0) minutes per day" } ?? "Daily allowance will be removed",
+                    Label(pending.minutes.map { "New limit: \($0) minutes per day" } ?? "Daily limit will be removed",
                           systemImage: "clock.arrow.circlepath")
-                    Text("From \(pending.effectiveAfter, format: .dateTime.weekday().hour().minute())")
+                    Text("From \(changeLabel(pending.effectiveAfter))")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let pending = model.snapshot.pendingWindows {
@@ -291,7 +241,7 @@ struct ContentView: View {
                                 .monospacedDigit()
                         }
                     }
-                    Text("From \(pending.effectiveAfter, format: .dateTime.weekday().hour().minute())")
+                    Text("From \(changeLabel(pending.effectiveAfter))")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 if let pending = model.snapshot.pendingSelection {
@@ -304,34 +254,18 @@ struct ContentView: View {
                     } else {
                         Text("Upcoming selection could not be read.")
                     }
-                    Text("From \(pending.effectiveAfter, format: .dateTime.weekday().hour().minute()). Additions are already protected; removals remain protected until then.")
+                    Text("From \(changeLabel(pending.effectiveAfter)). Additions are already protected; removals remain protected until then.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                Button("Cancel pending changes") { Task { _ = await model.save(.cancelPending) } }
+                Button("Cancel all pending changes") { Task { _ = await model.save(.cancelPending) } }
                     .font(.subheadline).disabled(model.working || !model.authorized)
             }
         }
     }
 
-    private func routineRow(_ icon: String, _ title: String, _ detail: String) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon).frame(width: 24).foregroundStyle(.secondary)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.caption).foregroundStyle(.secondary)
-                Text(detail).font(.system(.body, design: .rounded, weight: .semibold)).monospacedDigit()
-            }
-            Spacer(minLength: 0)
-        }
-    }
-
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button { sheet = .problem } label: {
-                Label("Share problem", systemImage: "square.and.arrow.up")
-            }
-            .font(.subheadline)
-            .padding(.bottom, 8)
-            .accessibilityIdentifier("share-problem")
+            SupportButton { sheet = .problem }
             Label("No account required.", systemImage: "heart")
                 .font(.caption).foregroundStyle(.secondary)
             Text("iOS lets you bypass protection by uninstalling Daywell or revoking its Screen Time access in Settings.")
@@ -340,7 +274,7 @@ struct ContentView: View {
     }
 }
 
-private enum EditorSheet: String, Identifiable {
+enum EditorSheet: String, Identifiable {
     case application, schedule, limit, problem
     var id: String { rawValue }
 }

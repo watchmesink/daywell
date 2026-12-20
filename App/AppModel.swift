@@ -10,6 +10,9 @@ final class AppModel: ObservableObject {
     @Published private(set) var authorized = false
     @Published private(set) var working = false
     @Published private(set) var hasLoaded = false
+    @Published private(set) var loadFailed = false
+    @Published private(set) var syncError: String?
+    @Published private(set) var accessIssue: String?
     @Published var error: String?
     private var authorizationObservation: AnyCancellable?
     private var refreshing = false
@@ -20,9 +23,8 @@ final class AppModel: ObservableObject {
         authorizationObservation = AuthorizationCenter.shared.$authorizationStatus.sink { [weak self] status in
             Task { @MainActor in
                 guard let self else { return }
-                let approved = status == .approved
                 ProtectionEnvironment.record("authorization.observed", details: ["status": String(describing: status)])
-                if self.authorized != approved { self.authorized = approved }
+                self.observeAccess(status)
                 await self.refresh()
             }
         }
@@ -36,17 +38,32 @@ final class AppModel: ObservableObject {
     var hasSelection: Bool { !snapshot.policy.selection.isEmpty }
     var hasRules: Bool { !snapshot.policy.windows.isEmpty || snapshot.policy.dailyLimitMinutes != nil }
 
+    private func observeAccess(_ status: AuthorizationStatus) {
+        var approved = status == .approved
+        if #available(iOS 26.4, *), status == .approvedWithDataAccess { approved = true }
+        if authorized != approved { authorized = approved }
+        if approved, accessIssue != nil { accessIssue = nil }
+        if status == .denied, accessIssue == nil {
+            accessIssue = "Screen Time access is off. Check Daywell under Settings → Screen Time → Apps with Screen Time Access, then return here."
+        }
+    }
+
     func authorize() async {
         guard !working else { return }
         working = true
         error = nil
+        accessIssue = nil
         ProtectionEnvironment.record("authorization.requested")
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
-            authorized = AuthorizationCenter.shared.authorizationStatus == .approved
+            observeAccess(AuthorizationCenter.shared.authorizationStatus)
         } catch {
             ProtectionEnvironment.record("authorization.failed", details: DiagnosticEvent.errorDetails(error))
-            self.error = "Screen Time access could not be enabled. \(error.localizedDescription)"
+            if (error as? FamilyControlsError) == .authorizationCanceled {
+                accessIssue = "You closed the Screen Time request. Your rules are still here. Tap Continue to try again."
+            } else {
+                accessIssue = "Screen Time access is off. \(error.localizedDescription) Check Settings → Screen Time, then try again."
+            }
         }
         working = false
         await refresh()
@@ -61,8 +78,7 @@ final class AppModel: ObservableObject {
             refreshTask = nil
             if !hasLoaded { hasLoaded = true }
         }
-        let approved = AuthorizationCenter.shared.authorizationStatus == .approved
-        if authorized != approved { authorized = approved }
+        observeAccess(AuthorizationCenter.shared.authorizationStatus)
         let mayReconcile = authorized
         do {
             let task = Task.detached(priority: .userInitiated) { () throws -> (ProtectionDocument, String?) in
@@ -91,17 +107,21 @@ final class AppModel: ObservableObject {
             // Polling unchanged storage must not invalidate the dashboard while
             // scrolling or rebuild its embedded Screen Time reports.
             if document != result.0 { document = result.0 }
-            if error != result.1 { error = result.1 }
+            if loadFailed { loadFailed = false }
+            // A periodic refresh must not erase a denied request or failed edit.
+            if syncError != result.1 { syncError = result.1 }
         } catch {
-            if revision == editRevision, !working, self.error != error.localizedDescription {
+            if revision == editRevision, !working {
                 ProtectionEnvironment.record("app.refresh_failed", details: DiagnosticEvent.errorDetails(error))
-                self.error = error.localizedDescription
+                if !loadFailed { loadFailed = true }
+                if syncError != error.localizedDescription { syncError = error.localizedDescription }
             }
         }
     }
 
     func save(_ edit: RuleEdit) async -> Bool {
         guard !working else { error = RuleError.busy.localizedDescription; return false }
+        guard hasLoaded, !loadFailed else { error = "Reopen your saved rules before making changes."; return false }
         let editingDraft: Bool
         switch edit {
         case .windows, .limit: editingDraft = !hasSelection
@@ -119,6 +139,7 @@ final class AppModel: ObservableObject {
                 try ProtectionEnvironment.coordinator().execute(edit)
                 return try ProtectionEnvironment.repository().read()
             }.value
+            syncError = document.lastError
             working = false
             return true
         } catch {

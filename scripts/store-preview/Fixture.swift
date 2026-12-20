@@ -6,35 +6,104 @@ import BlockingCore
 import FamilyControls
 import SwiftUI
 
+var screen: String {
+    let arguments = ProcessInfo.processInfo.arguments
+    guard let index = arguments.firstIndex(of: "--screen"), index + 1 < arguments.count else { return "dashboard" }
+    return arguments[index + 1]
+}
+
 @MainActor
 final class AppModel: ObservableObject {
-    @Published private(set) var document: ProtectionDocument
-    let authorized = true
+    @Published private(set) var document = ProtectionDocument()
+    @Published var authorized = true
     let working = false
     let hasLoaded = true
+    let loadFailed = false
+    let syncError: String? = nil
+    @Published var accessIssue: String?
     @Published var error: String?
 
     init() {
-        var document = ProtectionDocument()
-        document.active.policy = BlockingPolicy(
-            categories: [Data([1]), Data([2]), Data([3])],
-            windows: [BlockWindow(startMinute: 6 * 60, endMinute: 8 * 60),
-                      BlockWindow(startMinute: 21 * 60, endMinute: 0)],
-            dailyLimitMinutes: 30)
-        self.document = document
+        if ["setup", "rules", "denied", "failed-save"].contains(screen) {
+            authorized = false
+        } else {
+            var state = ProtectionSnapshot()
+            state.policy = BlockingPolicy(
+                categories: MockSelection.tokens,
+                windows: screen == "exhausted"
+                    ? [BlockWindow(startMinute: 480, endMinute: 720)]
+                    : [BlockWindow(startMinute: 360, endMinute: 480), BlockWindow(startMinute: 1260, endMinute: 0)],
+                dailyLimitMinutes: 30)
+            state.advance(to: MockUsage.now, calendar: .autoupdatingCurrent)
+            if screen == "exhausted" { state.reachedCycles.insert(state.cycles[0].id) }
+            if screen == "revoked" { authorized = false }
+            document.active = state
+        }
     }
 
     var snapshot: ProtectionSnapshot { document.active }
     var selection: FamilyActivitySelection? { FamilyActivitySelection() }
-    var editableSelection: FamilyActivitySelection? { FamilyActivitySelection() }
-    var hasSelection: Bool { true }
-    var hasRules: Bool { true }
-    func authorize() async {}
+    var editableSelection: SampleChoice? { SampleChoice(includeEntireCategory: true, isEmpty: false) }
+    var hasSelection: Bool { !snapshot.policy.selection.isEmpty }
+    var hasRules: Bool { !snapshot.policy.windows.isEmpty || snapshot.policy.dailyLimitMinutes != nil }
+
+    func authorize() async {
+        if screen == "denied", accessIssue == nil {
+            accessIssue = "Screen Time access is off. Check Settings → Screen Time, then try again."
+        } else {
+            accessIssue = nil
+            authorized = true
+        }
+    }
     func refresh() async {}
-    func save(_ edit: RuleEdit) async -> Bool { false }
+    func save(_ edit: RuleEdit) async -> Bool {
+        if screen == "failed-save", case .selection = edit {
+            error = "Could not register the test selection."
+            return false
+        }
+        do {
+            try document.active.apply(edit, at: MockUsage.now, calendar: .autoupdatingCurrent)
+            return true
+        } catch { self.error = error.localizedDescription; return false }
+    }
+}
+
+// Simulator-only choices exercise review and cancellation without fabricating
+// Apple tokens or requesting Screen Time permissions on a physical device.
+struct SampleChoice: Equatable {
+    let includeEntireCategory: Bool
+    var isEmpty = true
+    var summary: String { isEmpty ? "Nothing selected" : MockSelection.summary }
+}
+
+extension ProtectionEnvironment {
+    static func encodedSelection(_ selection: SampleChoice) throws -> BlockingSelection {
+        BlockingSelection(categories: selection.isEmpty ? [] : MockSelection.tokens)
+    }
+}
+
+struct SampleRows: View {
+    let selection: SampleChoice
+    var body: some View { MockSelection.rows }
+}
+
+extension View {
+    func samplePicker(isPresented: Binding<Bool>, selection: Binding<SampleChoice>) -> some View {
+        sheet(isPresented: isPresented) {
+            VStack(spacing: 20) {
+                Text("Simulator choices").font(.title)
+                Button("Use sample categories") {
+                    selection.wrappedValue.isEmpty = false
+                    isPresented.wrappedValue = false
+                }
+                Button("Cancel") { isPresented.wrappedValue = false }
+            }
+        }
+    }
 }
 
 enum MockSelection {
+    static let tokens = [Data([1]), Data([2]), Data([3])]
     static let summary = "3 categories"
     static let items: [(String, String, Color)] = [
         ("Social", "bubble.left.and.bubble.right.fill", .orange),
@@ -62,15 +131,10 @@ enum MockSelection {
 @main
 struct StorePreviewApp: App {
     @StateObject private var model = AppModel()
-    private var screen: String {
-        let arguments = ProcessInfo.processInfo.arguments
-        return arguments.firstIndex(of: "--screen").map { arguments[$0 + 1] } ?? "dashboard"
-    }
-
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .sheet(isPresented: .constant(screen != "dashboard")) {
+                .sheet(isPresented: .constant(screen == "apps" || screen == "allowance")) {
                     if screen == "apps" { ApplicationEditor() } else { LimitEditor() }
                 }
                 .environmentObject(model)
@@ -83,7 +147,7 @@ struct StorePreviewApp: App {
 enum MockUsage {
     // Match make-store-captures.sh's status bar and keep the routine deterministic.
     static let now = Calendar.autoupdatingCurrent.date(bySettingHour: 9, minute: 41, second: 0, of: .now)!
-    static let selected = summary(today: 18 * 60, average: 30 * 60)
+    static let selected = summary(today: (screen == "exhausted" ? 30 : screen == "setup" ? 8 : 18) * 60, average: 30 * 60)
     static let total = summary(today: 205 * 60, average: 164 * 60)
 
     private static func summary(today duration: TimeInterval, average: TimeInterval) -> UsageStatistics {

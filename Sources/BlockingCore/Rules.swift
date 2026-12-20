@@ -27,6 +27,8 @@ public struct BlockWindow: Codable, Equatable, Identifiable, Sendable {
 
 public struct BlockingPolicy: Codable, Equatable, Sendable {
     public static let defaultDailyLimitMinutes = 30
+    public static let dailyLimitRange = 1...1440
+    public static let minimumWindowMinutes = 15
     public var selection: BlockingSelection
     public var windows: [BlockWindow]
     public var dailyLimitMinutes: Int?
@@ -76,9 +78,9 @@ public struct BlockingPolicy: Codable, Equatable, Sendable {
         guard Set(windows.map(\.id)).count == windows.count else { throw RuleError.invalidWindow }
         for window in windows {
             guard (0..<1440).contains(window.startMinute), (0..<1440).contains(window.endMinute),
-                  window.durationMinutes >= 15 else { throw RuleError.invalidWindow }
+                  window.durationMinutes >= Self.minimumWindowMinutes else { throw RuleError.invalidWindow }
         }
-        if let limit = dailyLimitMinutes, !(1...1440).contains(limit) { throw RuleError.invalidLimit }
+        if let limit = dailyLimitMinutes, !Self.dailyLimitRange.contains(limit) { throw RuleError.invalidLimit }
     }
 
     public func scheduleIsActive(at now: Date, calendar: Calendar) -> Bool {
@@ -117,7 +119,7 @@ public enum RuleError: LocalizedError, Equatable {
         case .invalidSelection: return "Choose valid apps, categories, or websites."
         case .tooManySelections: return "You can protect up to 50 apps, 50 categories, and 50 websites at once. Pending removals still count until they take effect."
         case .invalidWindow: return "Choose different start and end times, at least 15 minutes apart. Overnight blocks are supported."
-        case .invalidLimit: return "Choose a daily allowance from 1 to 1,440 minutes."
+        case .invalidLimit: return "Enter a daily limit from 1 to 1,440 minutes."
         case .tooManyWindows: return "You can use up to seven daily windows. This leaves room for iOS to update monitors safely."
         case .busy: return "Protection is being updated. Please try again in a moment."
         case .unsupportedSchema: return "This saved configuration needs a newer version of Daywell. Existing restrictions have been retained."

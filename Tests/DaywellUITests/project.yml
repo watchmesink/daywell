@@ -1,0 +1,23 @@
+name: DaywellUI
+options:
+  deploymentTarget:
+    iOS: "17.4"
+targets:
+  DaywellUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.opensource.Daywell.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  DaywellUI:
+    build:
+      targets:
+        DaywellUITests: [test]
+    test:
+      targets: [DaywellUITests]

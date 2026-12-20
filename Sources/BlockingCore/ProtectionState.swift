@@ -9,7 +9,9 @@ public struct BudgetCycle: Codable, Equatable, Identifiable, Sendable {
     public init(containing date: Date, calendar: Calendar) {
         id = UUID()
         start = calendar.startOfDay(for: date)
-        end = calendar.date(byAdding: .day, value: 1, to: start)!
+        // A day can begin at 01:00 when a time zone skips midnight. Adding
+        // 24 calendar hours to that wall time would overlap tomorrow's cycle.
+        end = calendar.dateInterval(of: .day, for: date)!.end
         timeZoneIdentifier = calendar.timeZone.identifier
     }
 }
@@ -104,10 +106,10 @@ public struct ProtectionSnapshot: Codable, Equatable, Sendable {
         let crossedBoundary = cycles.contains { $0.end <= now }
         scheduleTimeZoneIdentifier = calendar.timeZone.identifier
         cycles.removeAll { $0.end <= now }
-        if crossedBoundary, let remaining = cycles.first,
+        if crossedBoundary || policy.selection.isEmpty, let remaining = cycles.first,
            remaining.timeZoneIdentifier != calendar.timeZone.identifier {
-            // Keep the current allowance pinned through its original reset. At that
-            // boundary adopt the local calendar and let iOS include local-day past usage.
+            // Only an active selection needs a pinned reset. A draft saved
+            // before a trip should start counting the local day on activation.
             cycles.removeAll()
         }
         if cycles.isEmpty { cycles = [BudgetCycle(containing: now, calendar: calendar)] }
@@ -144,6 +146,9 @@ public struct ProtectionSnapshot: Codable, Equatable, Sendable {
         let tomorrow = currentCycle(at: now)!.end
         switch edit {
         case .windows(let windows):
+            // Reopening and saving an unchanged draft at 01:00 must not move
+            // a promised 07:00 change to 07:00 the following day.
+            if pendingWindows?.windows == windows { return }
             var candidate = policy
             candidate.windows = windows
             try candidate.validate()
@@ -170,6 +175,7 @@ public struct ProtectionSnapshot: Codable, Equatable, Sendable {
         case .selection(let selection):
             let normalized = selection.normalized
             try normalized.validate()
+            if pendingSelection?.selection == normalized { return }
             if normalized == policy.selection {
                 pendingSelection = nil
             } else if policy.selection.isEmpty {
@@ -190,6 +196,14 @@ public struct ProtectionSnapshot: Codable, Equatable, Sendable {
             }
         case .cancelPending: break
         }
+    }
+
+    /// Editors preview the same policy decision that will be made at save time.
+    public func preview(_ edit: RuleEdit, at now: Date = Date(),
+                        calendar: Calendar = .autoupdatingCurrent) throws -> ProtectionSnapshot {
+        var proposed = self
+        try proposed.apply(edit, at: now, calendar: calendar)
+        return proposed
     }
 
     private func deferredScheduleDate(after reset: Date, calendar: Calendar) -> Date {
