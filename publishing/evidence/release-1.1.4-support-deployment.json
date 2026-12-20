@@ -1,11 +1,19 @@
 {
-  "publishedAt": "2026-12-20T14:10:08.037355+00:00",
+  "publishedAt": "2026-12-20T22:08:03.903087+00:00",
   "projectId": "appgprj_6ac7e46400e48191b014440cceb32af2",
-  "siteVersion": 8,
-  "sourceCommit": "dd9b1160e0e4caedc30c47b8cd8044428c26d607",
-  "deploymentId": "appgdep_6b27e1b6a7a08191ae10277e3e1c713c",
+  "siteVersion": 9,
+  "sourceCommit": "f9b7cb91892a9d244acbc2402ff0d9ada62de325",
+  "deploymentId": "appgdep_6b2851bb0e8481919cbc7134c66f81ca",
   "status": "succeeded",
-  "scope": "Updated only dist/support.html. Clarified whole-app blocking and pending changes without Screen Time access. Public audience, earlier setup steps and privacy page retained.",
+  "scope": "Updated only dist/support.html. Explained custom minutes, one or several apps, shared usage and selection limits. Public audience, earlier setup steps and privacy page retained.",
+  "earlierAccessDeployment": {
+    "publishedAt": "2026-12-20T14:10:08.037355+00:00",
+    "siteVersion": 8,
+    "sourceCommit": "dd9b1160e0e4caedc30c47b8cd8044428c26d607",
+    "deploymentId": "appgdep_6b27e1b6a7a08191ae10277e3e1c713c",
+    "status": "succeeded",
+    "scope": "Clarified whole-app blocking and pending changes without Screen Time access."
+  },
   "earlierSetupDeployment": {
     "publishedAt": "2026-12-20T13:38:56.033010+00:00",
     "siteVersion": 7,

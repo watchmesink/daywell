@@ -6,11 +6,11 @@ Apple received one item, iOS 1.1.4 (12), on December 20, 2026 at 13:44 UTC (14:4
 
 ## What changed
 
-- New installs start with one 30-minute limit shared by Instagram and TikTok. The walkthrough is an example. It never picks an app on the user's behalf. People set their rules, grant Screen Time access, choose items in Apple's picker and review what will happen. Existing saved selections open the dashboard.
+- New installs start with an empty selection. The walkthrough uses Instagram and TikTok to show how time adds up. People choose a daily limit, a schedule or both, grant Screen Time access, then pick one app or several, websites or whole categories. They review the rules before activating them. Existing saved selections open the dashboard.
 - The dashboard distinguishes selected usage from the iPhone total. It shows when a block starts or ends, including the case where a scheduled block and the daily limit both apply.
 - The editors show when a proposed change will take effect. Re-saving an unchanged overnight edit keeps the original deadline. Day boundaries and comparisons handle time zones that skip midnight. A draft can travel before its first activation.
 - Permission and save errors remain visible. Missing access no longer looks like active protection. A failed settings read offers recovery without starting an empty setup.
-- A 30-minute limit remains the default. Schedules are optional. App Group storage, bundle identifiers and the 17.4 minimum OS are unchanged.
+- The editable daily limit accepts 1 to 1,440 minutes. Its initial value is 30 minutes. App Group storage, bundle identifiers and the 17.4 minimum OS are unchanged.
 
 ## Distribution
 
@@ -20,7 +20,9 @@ Xcode uploaded from that archive with build-number management disabled. It repor
 
 The [US listing](app-store-listing.md) uses **Daywell: Stop Scrolling** and **App Blocker with Daily Limits**. The Home Screen icon still says Daywell. The five [screenshots](screenshots/contact-sheet.png) appear in order for both medium and large Dynamic Island displays. They use illustrative data. The [reviewer notes](app-review-notes.md) include first-install and existing-user steps.
 
-[Support versions 7 and 8](evidence/release-1.1.4-support-deployment.json) changed only the support HTML. The [public link](https://daywell-support.melnikovglebdm.chatgpt.site/support) is the direct support URL in the submitted listing. Both original support and privacy links still resolve. The privacy policy text is unchanged.
+At 22:16 UTC on December 20, a fresh read of App Store Connect confirmed the revised promotional text, description and What’s New. All three explain that people set their own time for one app or several. Apple still showed **1.1.4 Waiting for Review** with build 12. The second submitted screenshot and the first screen in build 12 show a 30-minute example with two apps. The review was left in place.
+
+[Support versions 7 through 9](evidence/release-1.1.4-support-deployment.json) changed only the support HTML. The [public link](https://daywell-support.melnikovglebdm.chatgpt.site/support) is the direct support URL in the submitted listing. Both original support and privacy links still resolve. The privacy policy text is unchanged. The guide now covers custom minutes, a single app and a shared limit across three apps.
 
 The [upgrade checks](../docs/VALIDATION.md) found one wording issue after submission. If access is off and a removal is queued, the pending card can still describe saved items as protected. The access warning at the top is correct. The live support page explains that blocking is unavailable in this state.
 
