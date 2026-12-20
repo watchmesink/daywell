@@ -12,7 +12,7 @@ App Blocker with Daily Limits
 
 ## Promotional text
 
-You opened one app to reply to a message. Twenty minutes later, you’re still scrolling. Set one limit across your feeds or block them at bedtime.
+You opened an app to reply to a friend. Twenty minutes later, you’re still scrolling. Set your own daily limit for one app or several, or block them at bedtime.
 
 ## Keywords
 
@@ -20,16 +20,18 @@ screen time,website,schedule,focus,social media,study,bedtime,doomscrolling,digi
 
 ## Description
 
-Give yourself 30 minutes a day across two social apps. Spend 20 minutes in one and you have 10 left across both. Switching apps doesn’t restart the clock.
+Choose one app or several and decide how much time you want to spend on them each day. You can include websites and whole categories too.
 
-When you reach your limit, Daywell blocks everything you picked until the daily reset. There’s no skip button.
+Only time in your selection counts. If you pick several apps, they share one daily limit. Switch from one to another with five minutes left and you still have five minutes.
 
-Want to keep your evenings clear? Set a block from 10 pm to 7 am. It runs every night, even if you have time left. You can use a schedule on its own or combine it with a daily limit.
+When time runs out, Daywell blocks everything you picked until the daily reset. There’s no skip button.
+
+Want to stay off your phone at bedtime? Choose the hours you want those apps blocked. You can use a schedule on its own or combine it with your daily limit.
 
 Getting started
 
-• Set your daily limit or schedule up to seven blocks a day.
-• Give Daywell Screen Time access. Choose individual apps, websites or whole categories in Apple’s picker.
+• Pick a preset or type your own number of minutes. You can also schedule up to seven blocks a day.
+• Give Daywell Screen Time access. Expand a category in Apple’s picker to choose individual apps or websites.
 • Review your choices before you turn on blocking. Earlier use today may count.
 
 The dashboard shows your next block and how much time you’ve spent on your selection. You can also compare today’s total iPhone screen time with your average over the previous seven days.
@@ -46,7 +48,7 @@ Requires iOS 17.4 or later and Screen Time access. iOS can delay usage reports a
 
 ## What’s New
 
-New to Daywell? Try a 30-minute example with two apps, set your own rules and review what will be blocked before you start.
+New to Daywell? Walk through an example, then set your own daily limit for one app or several. You can also use a schedule on its own. Review your choices before blocking starts.
 
 The dashboard now shows when your next block starts or ends. When you edit a rule, you can see when the change will take effect.
 

@@ -25,9 +25,9 @@
       "sha256": "442c7118b145a2bb757b93cab3e16e36509983d2056154d6dcd3f23a9e1ae9eb"
     },
     "promotionalText": {
-      "characters": 145,
-      "utf8Bytes": 147,
-      "sha256": "d29d71c77441ec0365f386a694cb7b9d8ce55ff279f465530e37e316db21ae2b"
+      "characters": 160,
+      "utf8Bytes": 162,
+      "sha256": "6e4f1f1e47d22833fc31e8480c133ecac7d4037689ba75bea34d8c4c9c3bc2d6"
     },
     "keywords": {
       "characters": 97,
@@ -35,19 +35,44 @@
       "sha256": "e7953597505a78a31a2f6f447b8397743fab7e7c6bb16b627b74c8f4fabc5fd7"
     },
     "description": {
-      "characters": 1586,
-      "utf8Bytes": 1602,
-      "sha256": "d0bc877192efb3b5f17186d63e367490745d72ea85e1e0fdbe5ade37fe807eb5"
+      "characters": 1752,
+      "utf8Bytes": 1766,
+      "sha256": "9f34e20b4348e4d89f70314c1b925211be26415daf07684cee4f6f4f2690ccc2"
     },
     "whatsNew": {
-      "characters": 439,
-      "utf8Bytes": 439,
-      "sha256": "8302af4ee704de082e22077ab16897f964bdd255b2bb1d26b1a8915b94fb28c5"
+      "characters": 494,
+      "utf8Bytes": 494,
+      "sha256": "bc3d7f4c6a7c1fd6acdd6c9080f0675d325eea8e8922cd009a3f2983a506b73e"
     },
     "notes": {
       "characters": 1959,
       "utf8Bytes": 1965,
       "sha256": "3f0e22ceb1d24a84b52c6ab9723676e29e55df5f05f3e34b9a78becf03e31f1c"
+    }
+  },
+  "metadataRevision": {
+    "verifiedUTC": "2026-12-20T22:16Z",
+    "timePrecision": "minute",
+    "platformState": "1.1.4 Waiting for Review",
+    "build": "12",
+    "reloadedValuesMatched": true,
+    "screenshotsChanged": false,
+    "originalValues": {
+      "promotionalText": {
+        "characters": 145,
+        "utf8Bytes": 147,
+        "sha256": "d29d71c77441ec0365f386a694cb7b9d8ce55ff279f465530e37e316db21ae2b"
+      },
+      "description": {
+        "characters": 1586,
+        "utf8Bytes": 1602,
+        "sha256": "d0bc877192efb3b5f17186d63e367490745d72ea85e1e0fdbe5ade37fe807eb5"
+      },
+      "whatsNew": {
+        "characters": 439,
+        "utf8Bytes": 439,
+        "sha256": "8302af4ee704de082e22077ab16897f964bdd255b2bb1d26b1a8915b94fb28c5"
+      }
     }
   },
   "supportURL": "https://daywell-support.melnikovglebdm.chatgpt.site/support",

@@ -20,6 +20,8 @@ Xcode uploaded from that archive with build-number management disabled. It repor
 
 The [US listing](app-store-listing.md) uses **Daywell: Stop Scrolling** and **App Blocker with Daily Limits**. The Home Screen icon still says Daywell. The five [screenshots](screenshots/contact-sheet.png) appear in order for both medium and large Dynamic Island displays. They use illustrative data. The [reviewer notes](app-review-notes.md) include first-install and existing-user steps.
 
+At 22:16 UTC on December 20, a fresh read of App Store Connect confirmed the revised promotional text, description and What’s New. All three explain that people set their own time for one app or several. Apple still showed **1.1.4 Waiting for Review** with build 12. The second submitted screenshot and the first screen in build 12 show a 30-minute example with two apps. The review was left in place.
+
 [Support versions 7 through 9](evidence/release-1.1.4-support-deployment.json) changed only the support HTML. The [public link](https://daywell-support.melnikovglebdm.chatgpt.site/support) is the direct support URL in the submitted listing. Both original support and privacy links still resolve. The privacy policy text is unchanged. The guide now covers custom minutes, a single app and a shared limit across three apps.
 
 The [upgrade checks](../docs/VALIDATION.md) found one wording issue after submission. If access is off and a removal is queued, the pending card can still describe saved items as protected. The access warning at the top is correct. The live support page explains that blocking is unavailable in this state.
