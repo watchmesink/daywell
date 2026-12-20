@@ -15,6 +15,7 @@ The [release record](../publishing/release-1.1.4.md) links the signing audit, su
 | Recovery audit | Five simulated-driver scenarios passed, including late callbacks, monitor cleanup, travel and recovery with a concurrent threshold |
 | iPhone SE (3rd generation) | 13 UI tests passed in dark mode. The landscape case passed again with full-screen capture and an explicit on-screen bounds assertion |
 | iPhone 17 Pro | The same 13 UI tests passed in light mode, including the strengthened rotation check |
+| Separate Xcode accessibility audit | The automated audit failed with 37 observations in dark mode on the SE and 78 in light mode on the 17 Pro, including repeated findings. The largest-size walkthroughs on the SE completed. See the visual checks below |
 | iPhone 16 upgrade | Saved a 17-minute limit and a 12:00–13:00 block in 1.1.3 (11). Installed 1.1.4 (12) in place. Both controls displayed the saved values on two launches. The App Group document remained byte-for-byte identical |
 | iPhone 16 without Screen Time access | The Release app read a synthetic 1.1.3 document with an exhausted limit, an overnight block and three queued edits. It opened the dashboard, requested access, disabled edits and kept the file intact. See the wording issue below |
 | Damaged simulator App Group file | The app showed recovery controls and left the unreadable file unchanged. The empty test draft was restored and checked byte for byte |
@@ -41,6 +42,8 @@ On the SE and 17 Pro, six cases run against the actual Daywell Release app. They
 The [upgrade suite](../Tests/UpgradeUITests/UpgradeChecks.swift) runs separately. The first two cases use the normal UI, with no fixture injection. The third uses [a 1.1.3 sample](../Tests/UpgradeUITests/example-113.json) with placeholder bytes for apps, categories and websites. The original draft is restored and checked. These tests exercise storage and navigation. They cannot establish that real Screen Time tokens still work on a phone.
 
 **Known wording issue in build 12.** Turn off access with a selection removal queued. The top of the dashboard correctly says “Protection needs access”. The last sentence under Upcoming selection still describes the items as protected. While access is off, iOS cannot enforce those rules. The draft and queued deadlines are intact. This was found during screenshot inspection after submission.
+
+**Large text and contrast in build 12.** At the maximum accessibility text size on the SE, the limit editor title truncates and times can wrap between digits in the dashboard. The screens remained scrollable and the controls were reachable. The separate audit covered ten screen positions per model and also flagged contrast, Dynamic Type and possibly inaccessible text. These observations count repeated controls and system navigation items. The [follow-up report](https://github.com/watchmesink/daywell/blob/codex/daywell-access-followup/docs/ACCESSIBILITY.md) compares the original and revised screenshots. The changes on that branch are outside the uploaded build.
 
 Two initial SE assertions exposed test assumptions. A centered tap put the cursor before a trailing-aligned number, and the form only exposed visible remove controls. The corrected tests verify typed digits and saved windows. Full-device captures replaced app-only snapshots to avoid a rotated-frame crop.
 

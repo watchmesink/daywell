@@ -32,7 +32,9 @@ The dated notes below describe their respective builds. Use the 1.1.4 record for
 - Project and Info plist release versions are aligned at 1.1.2, build 10; increment the build number for each subsequent upload.
 - The in-app **Buy me a coffee** link remains removed. App Store Connect now has a **Free ($0.00)** price in all 175 territories, effective immediately, replacing the earlier $0.99 schedule. Evidence: `build/validation/pricing-free-confirmed.jpg`. Mac and Vision Pro compatibility distribution remain disabled for the iPhone-only release. No binary rebuild is needed for the price change.
 
-## Release order
+### Original 1.0 release checklist as of October 10, 2026
+
+These are historical notes. Version 1.0 became available on October 13. The physical-device check below applies to that build. See the [1.1.4 validation results](../docs/VALIDATION.md) for the current test scope.
 
 1. **Completed:** Family Controls distribution access is assigned and enabled for all five IDs listed in `family-controls-request.md`, and fresh App Store profiles were verified in the exported app. No further entitlement request is needed for these IDs based on the October 8 verification.
 2. **User confirmed testing:** Daywell was tested on a physical iPhone. If any checks in `docs/DEVICE_VALIDATION.md` failed or showed significant delays, record them in `docs/VALIDATION.md` before App Review.
@@ -45,11 +47,11 @@ The dated notes below describe their respective builds. Use the 1.1.4 record for
 
 Apple references: [Family Controls setup](https://developer.apple.com/documentation/xcode/configuring-family-controls), [Capability Requests](https://developer.apple.com/help/account/capabilities/capability-requests), [new app record](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/), [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications), [app privacy](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy), [submit an app](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app).
 
-## Latest submission check — October 10, 2026
+### Original 1.0 submission check on October 10, 2026
 
 Version **1.0 (2)** is **Rejected** for the automated Guideline 2.5.1 finding described above. In TestFlight → build 1.0 (2) → Build Metadata, Apple's **Store Information → Entitlements** records Family Controls as `true` on all five bundles and **Binary State** as **Validated**. [Open the processed build metadata](https://appstoreconnect.apple.com/teams/412c5bea-4898-45a8-9011-b1242e545b75/apps/6820666833/testflight/ios/cc965576-6272-4bac-977a-2cca059453b6/metadata). The successful upload log's checksum also matches the audited IPA. No signing or source defect was found that explains Apple's automated result. Gleb’s reply was confirmed posted at **09:50 local time**, with **Messages (2)** in the live conversation. It includes the metadata link and all five bundle IDs; the attachment was not uploaded because Apple returned an error. Apple’s response is pending, and no rebuild or resubmission has been made. See [diagnosis, evidence, and sent reply](app-review-2026-10-10.md).
 
-## Submission history — October 9, 2026
+### Original 1.0 submission on October 9, 2026
 
 Version **1.0 (2)** was submitted on October 9, 2026 at **11:16 AM**, by Gleb Melnikov, and was **Waiting for Review** at that check. Submission ID: `99686a9d-e6a2-4686-98fd-514a9d72a3db`. [Open review status](https://appstoreconnect.apple.com/apps/6820666833/distribution/reviewsubmissions/details/99686a9d-e6a2-4686-98fd-514a9d72a3db). Apple confirmed “1 Item Submitted”; automatic release after approval was selected. The earlier unpublished-privacy validation error was resolved by the user publishing the label.
 
