@@ -247,15 +247,25 @@ struct ContentView: View {
                 if let pending = model.snapshot.pendingSelection {
                     Label("Upcoming selection", systemImage: "app.badge")
                     if pending.selection.isEmpty {
-                        Text("Everything will be removed from protection.")
+                        Text("Your saved selection will be cleared.")
                     } else if let selection = ProtectionEnvironment.selection(from: pending.selection) {
                         Text(selection.summary).font(.caption).foregroundStyle(.secondary)
                         SelectionRows(selection: selection)
                     } else {
                         Text("Upcoming selection could not be read.")
                     }
-                    Text("From \(changeLabel(pending.effectiveAfter)). Additions are already protected; removals remain protected until then.")
+                    Text("From \(changeLabel(pending.effectiveAfter))")
                         .font(.caption).foregroundStyle(.secondary)
+                    Group {
+                        if !model.authorized {
+                            Text("Daywell can’t block anything while Screen Time access is off.")
+                        } else if model.hasRules {
+                            Text("Your rules still apply to the items you’re removing until then.")
+                        } else {
+                            Text("No rules are set, so nothing is blocked.")
+                        }
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
                 }
                 Button("Cancel all pending changes") { Task { _ = await model.save(.cancelPending) } }
                     .font(.subheadline).disabled(model.working || !model.authorized)

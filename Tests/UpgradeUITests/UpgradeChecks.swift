@@ -77,9 +77,11 @@ final class UpgradeChecks: XCTestCase {
         capture("Saved selection without access")
         app.swipeUp()
         for message in ["New limit: 38 minutes per day", "Scheduled blocks will be removed.",
-                        "Everything will be removed from protection."] {
+                        "Your saved selection will be cleared.",
+                        "Daywell can’t block anything while Screen Time access is off."] {
             XCTAssertTrue(app.staticTexts[message].exists, message)
         }
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'remain protected'")).firstMatch.exists)
         capture("Pending changes without access")
         app.terminate()
     }

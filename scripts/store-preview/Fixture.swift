@@ -36,7 +36,16 @@ final class AppModel: ObservableObject {
                 dailyLimitMinutes: 30)
             state.advance(to: MockUsage.now, calendar: .autoupdatingCurrent)
             if screen == "exhausted" { state.reachedCycles.insert(state.cycles[0].id) }
-            if screen == "revoked" { authorized = false }
+            if screen == "revoked" || screen == "pending-without-rules" {
+                state.pendingSelection = PendingSelection(selection: BlockingSelection(),
+                                                          effectiveAfter: state.cycles[0].end)
+                if screen == "revoked" {
+                    authorized = false
+                } else {
+                    state.policy.dailyLimitMinutes = nil
+                    state.policy.windows = []
+                }
+            }
             document.active = state
         }
     }

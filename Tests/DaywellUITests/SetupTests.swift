@@ -233,9 +233,25 @@ final class SetupTests: XCTestCase {
         XCTAssertFalse(text("Next block at").exists)
         XCTAssertFalse(text("rules active").exists)
         XCTAssertFalse(app.buttons["edit-limit"].isEnabled)
+        assertText("Daywell can’t block anything while Screen Time access is off.")
+        XCTAssertFalse(text("remain protected").exists)
+        XCTAssertFalse(app.buttons["Cancel all pending changes"].isEnabled)
         tap("Continue")
         assertText("Next block at 21:00")
+        assertText("Your rules still apply to the items you’re removing until then.")
+        XCTAssertFalse(text("Daywell can’t block anything").exists)
+        XCTAssertTrue(app.buttons["Cancel all pending changes"].isEnabled)
         capture("11-reconnected")
+    }
+
+    func testPendingSelectionWithNoRulesMakesNoProtectionClaim() {
+        launch("pending-without-rules")
+        assertText("Your saved selection will be cleared.")
+        assertText("No rules are set, so nothing is blocked.")
+        XCTAssertFalse(text("remain protected").exists)
+        XCTAssertFalse(text("rules still apply").exists)
+        tap("Cancel all pending changes")
+        XCTAssertTrue(text("Upcoming selection").waitForNonExistence(timeout: 5))
     }
 
     func testExhaustionAndScheduleBothExplained() {
