@@ -1,11 +1,18 @@
 {
-  "publishedAt": "2026-12-20T13:38:56.033010+00:00",
+  "publishedAt": "2026-12-20T14:10:08.037355+00:00",
   "projectId": "appgprj_6ac7e46400e48191b014440cceb32af2",
-  "siteVersion": 7,
-  "sourceCommit": "df80396e2651f33da51b2c6581916c6c4ecdba12",
-  "deploymentId": "appgdep_6b27da66dccc81918c109c40c1375830",
+  "siteVersion": 8,
+  "sourceCommit": "dd9b1160e0e4caedc30c47b8cd8044428c26d607",
+  "deploymentId": "appgdep_6b27e1b6a7a08191ae10277e3e1c713c",
   "status": "succeeded",
-  "scope": "Updated only dist/support.html. Public audience, original setup instructions for prior users and privacy page retained.",
+  "scope": "Updated only dist/support.html. Clarified whole-app blocking and pending changes without Screen Time access. Public audience, earlier setup steps and privacy page retained.",
+  "earlierSetupDeployment": {
+    "publishedAt": "2026-12-20T13:38:56.033010+00:00",
+    "siteVersion": 7,
+    "sourceCommit": "df80396e2651f33da51b2c6581916c6c4ecdba12",
+    "deploymentId": "appgdep_6b27da66dccc81918c109c40c1375830",
+    "status": "succeeded"
+  },
   "url": "https://daywell-support.melnikovglebdm.chatgpt.site/support",
   "compatibility": {
     "originalSupportURL": "https://daywell-support.tunedtoast2.chatgpt.site/support.html",

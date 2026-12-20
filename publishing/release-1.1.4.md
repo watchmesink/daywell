@@ -20,7 +20,9 @@ Xcode uploaded from that archive with build-number management disabled. It repor
 
 The [US listing](app-store-listing.md) uses **Daywell: Stop Scrolling** and **App Blocker with Daily Limits**. The Home Screen icon still says Daywell. The five [screenshots](screenshots/contact-sheet.png) appear in order for both medium and large Dynamic Island displays. They use illustrative data. The [reviewer notes](app-review-notes.md) include first-install and existing-user steps.
 
-[Support version 7](evidence/release-1.1.4-support-deployment.json) changed only the support HTML. The [public link](https://daywell-support.melnikovglebdm.chatgpt.site/support) is the direct support URL in the submitted listing. Both original support and privacy links still resolve. The privacy policy text is unchanged.
+[Support versions 7 and 8](evidence/release-1.1.4-support-deployment.json) changed only the support HTML. The [public link](https://daywell-support.melnikovglebdm.chatgpt.site/support) is the direct support URL in the submitted listing. Both original support and privacy links still resolve. The privacy policy text is unchanged.
+
+The [upgrade checks](../docs/VALIDATION.md) found one wording issue after submission. If access is off and a removal is queued, the pending card can still describe saved items as protected. The access warning at the top is correct. The live support page explains that blocking is unavailable in this state.
 
 ## After review
 
