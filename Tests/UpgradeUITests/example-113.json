@@ -1,0 +1,65 @@
+{
+  "active" : {
+    "cycles" : [
+      {
+        "end" : 819500400,
+        "id" : "2C67EE74-63F4-4D33-8620-E61035FDDAEA",
+        "start" : 819414000,
+        "timeZoneIdentifier" : "Europe\/Berlin"
+      },
+      {
+        "end" : 819586800,
+        "id" : "144755FF-12BF-4C15-B9FC-482D5145C010",
+        "start" : 819500400,
+        "timeZoneIdentifier" : "Europe\/Berlin"
+      }
+    ],
+    "generation" : "B67921A1-5D8A-4D6C-85B2-B0EE5AF92104",
+    "pendingLimit" : {
+      "effectiveAfter" : 819500400,
+      "minutes" : 38
+    },
+    "pendingSelection" : {
+      "applications" : [
+
+      ],
+      "categories" : [
+
+      ],
+      "effectiveAfter" : 819525600,
+      "webDomains" : [
+
+      ]
+    },
+    "pendingWindows" : {
+      "effectiveAfter" : 819525600,
+      "windows" : [
+
+      ]
+    },
+    "policy" : {
+      "applications" : [
+        "ZXhhbXBsZS1hcHA="
+      ],
+      "categories" : [
+        "ZXhhbXBsZS1jYXRlZ29yeQ=="
+      ],
+      "dailyLimitMinutes" : 17,
+      "webDomains" : [
+        "ZXhhbXBsZS1zaXRl"
+      ],
+      "windows" : [
+        {
+          "endMinute" : 420,
+          "id" : "BA8FEDB2-B230-48AA-8D2B-393665E74866",
+          "startMinute" : 1320
+        }
+      ]
+    },
+    "reachedCycles" : [
+      "2C67EE74-63F4-4D33-8620-E61035FDDAEA"
+    ],
+    "scheduleTimeZoneIdentifier" : "Europe\/Berlin"
+  },
+  "schemaVersion" : 3
+}

@@ -13,6 +13,8 @@ The [release record](../publishing/release-1.1.4.md) links the signing audit, su
 | Recovery audit | Five simulated-driver scenarios passed, including late callbacks, monitor cleanup, travel and recovery with a concurrent threshold |
 | iPhone SE (3rd generation) | 13 UI tests passed in dark mode. The landscape case passed again with full-screen capture and an explicit on-screen bounds assertion |
 | iPhone 17 Pro | The same 13 UI tests passed in light mode, including the strengthened rotation check |
+| iPhone 16 upgrade | Saved a 17-minute limit and a 12:00–13:00 block in 1.1.3 (11). Installed 1.1.4 (12) in place. Both controls displayed the saved values on two launches. The App Group document remained byte-for-byte identical |
+| iPhone 16 without Screen Time access | The Release app read a synthetic 1.1.3 document with an exhausted limit, an overnight block and three queued edits. It opened the dashboard, requested access, disabled edits and kept the file intact. See the wording issue below |
 | Damaged simulator App Group file | The app showed recovery controls and left the unreadable file unchanged. The empty test draft was restored and checked byte for byte |
 | App and extension builds | Simulator debug and release builds passed. Device archive, App Store export, local package audit and Apple upload succeeded |
 | Store and web checks | Five opaque RGB screenshots in each supported upload size, six version fields checked after reload including the support URL. Website layout checked at 320, 375 and 430 CSS pixels. Both old public links returned matching page content after redirects |
@@ -32,7 +34,11 @@ The [release record](../publishing/release-1.1.4.md) links the signing audit, su
 
 ### Scope and repeatability
 
-On each simulator, six cases run against the actual Daywell Release app. They cover draft persistence after relaunch, cancellation, multiple windows, keyboard entry of 0, 1, 1,440 and 1,441, large text, rotation and the optional report form. Seven more use the separately built preview app with sample Screen Time state. They cover the review step, cancellation, a schedule-only rule, a selection without rules, permission loss and retry, failed save, delayed edits, and overlapping restrictions. See [the test source](../Tests/DaywellUITests/SetupTests.swift) and [the result summary](../publishing/evidence/release-1.1.4-submission.json).
+On the SE and 17 Pro, six cases run against the actual Daywell Release app. They cover draft persistence after relaunch, cancellation, multiple windows, keyboard entry of 0, 1, 1,440 and 1,441, large text, rotation and the optional report form. Seven more use the separately built preview app with sample Screen Time state. They cover the review step, cancellation, a schedule-only rule, a selection without rules, permission loss and retry, failed save, delayed edits, and overlapping restrictions. See [the test source](../Tests/DaywellUITests/SetupTests.swift) and [the result summary](../publishing/evidence/release-1.1.4-submission.json).
+
+The [upgrade suite](../Tests/UpgradeUITests/UpgradeChecks.swift) runs separately. The first two cases use the normal UI, with no fixture injection. The third uses [a 1.1.3 sample](../Tests/UpgradeUITests/example-113.json) with placeholder bytes for apps, categories and websites. The original draft is restored and checked. These tests exercise storage and navigation. They cannot establish that real Screen Time tokens still work on a phone.
+
+**Known wording issue in build 12.** Turn off access with a selection removal queued. The top of the dashboard correctly says “Protection needs access”. The last sentence under Upcoming selection still describes the items as protected. While access is off, iOS cannot enforce those rules. The draft and queued deadlines are intact. This was found during screenshot inspection after submission.
 
 Two initial SE assertions exposed test assumptions. A centered tap put the cursor before a trailing-aligned number, and the form only exposed visible remove controls. The corrected tests verify typed digits and saved windows. Full-device captures replaced app-only snapshots to avoid a rotated-frame crop.
 
@@ -45,9 +51,11 @@ mkdir -p build/validation
 xcrun swiftc Sources/BlockingCore/*.swift scripts/audit-protection.swift -o build/validation/audit-protection
 build/validation/audit-protection
 DEVICE="<booted dedicated Daywell simulator UDID>" bash scripts/test-ui.sh
+DEVICE="<different fresh Daywell simulator UDID>" bash scripts/test-upgrade.sh \
+  /path/to/1.1.3/Daywell.app /path/to/1.1.4/Daywell.app
 ```
 
-The UI script requires XcodeGen and a fresh simulator whose name starts with `Daywell `. The app and a separate preview app are installed on that simulator. The tests edit only the simulator's draft. Screenshots, logs, the local signing configuration and the archive stay out of version control.
+The UI scripts require XcodeGen and a fresh simulator whose name starts with `Daywell `. The regular suite installs Daywell and a separate preview app. The upgrade suite takes Release simulator builds 11 and 12 with the same bundle identifier and App Group. It refuses to run over a pre-existing installation. Screenshots, logs, the local signing configuration and the archive stay out of version control.
 
 ## Earlier validation history
 
