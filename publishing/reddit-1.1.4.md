@@ -4,13 +4,13 @@ Drafts only. Start with [r/SideProject](https://www.reddit.com/r/SideProject/) o
 
 ## First post for r/SideProject
 
-**Daywell - One daily limit for Instagram and TikTok on iPhone**
+**Daywell - A daily limit for the iPhone apps you open without thinking**
 
 I made Daywell for that thing where you open Instagram to reply to a friend, spend 20 minutes in Reels, close it and open TikTok without even putting your phone down.
 
-Say you give those two apps half an hour a day. You've got 10 minutes left, and you can spend them in either app. When the time runs out, iOS blocks both.
+You decide how much time to give yourself each day. Pick just Instagram, or include TikTok and Threads in the same limit. If you have five minutes left when you close Instagram, opening TikTok still leaves you five.
 
-I left out the "five more minutes" button. You can change the limit from 30 to 45, but the extra 15 minutes only kick in at the next daily reset. You can still turn off Screen Time access in Settings.
+When time's up, iOS blocks whatever you picked. I left out the "five more minutes" button. You can raise your limit, but the extra time only kicks in at the next daily reset. You can still turn off Screen Time access in Settings.
 
 In the new setup I explain that wait just before you turn blocking on. Would you want to see it earlier, when you're picking the limit?
 
@@ -39,7 +39,9 @@ If eligible, write the r/iosapps post yourself. Cover the problem, a named compa
 
 I built Daywell to make it a little harder to give myself another 15 minutes in the middle of a scroll.
 
-I can give Instagram and TikTok half an hour between them. If I spend 20 minutes in one, I've got 10 left for either. I can also block just those apps overnight.
+I can set a limit for just one app or share it across a few. Say I give myself 25 minutes for Instagram, TikTok and Threads. If I spend 15 minutes on Reels, I have 10 left for whichever of the three I open next.
+
+You choose the apps and the number of minutes. If you only care about staying off your phone at bedtime, you can skip the daily limit and set the hours you want those apps blocked.
 
 The screen that comes up when you're out of time has one button. It closes the app. If I raise the limit in Daywell, the extra time starts at the next daily reset. I can still turn off Screen Time access in Settings.
 
@@ -64,6 +66,7 @@ I used Codex to implement the 1.1.4 changes and write the regression tests. I'd 
 ## Replies and follow-up
 
 - If someone asks about blocking only Reels, be clear that Daywell blocks the selected app as a whole. It can't leave Instagram messages open while blocking the feed.
+- If someone asks about the example in the screenshots, explain that the apps start unselected. Tap Edit to choose a preset or type your own time. There’s one shared limit for whatever you pick, including websites and categories.
 - If someone was blocked right away, ask whether they used that app earlier in the day or were inside a scheduled block. iOS can count earlier activity and delay reports. Link to [support](https://daywell-support.melnikovglebdm.chatgpt.site/support). Keep diagnostic attachments and personal usage details out of public comments.
 - After 48 hours, group replies by misunderstandings about the shared clock, when edits take effect and the permission step. Record the words people used. Compare App Store product page views and first-time downloads with the same weekdays before release. Version and listing changes are bundled together, so those numbers alone can't establish Reddit's effect.
 

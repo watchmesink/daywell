@@ -4,7 +4,7 @@
 
 <a href="https://buymeacoffee.com/glebmelnikov"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
-**One limit across the apps you open without thinking.**
+**Set your own daily limit for one app or several.**
 
 Daywell is a free, open-source app blocker for iPhone. Choose apps, categories or websites, then set a shared daily limit or block them on a schedule. Apple’s Screen Time APIs apply the rules.
 
@@ -37,8 +37,8 @@ The ocean-sunset artwork is adapted from [ascii.rest](https://ascii.rest/ocean-s
 
 ## Your starting routine
 
-1. Tap **Set my rules** after the two-app example. The example doesn’t select any apps.
-2. Keep the 30-minute daily limit or tap **Edit**. For a schedule, tap **Add daily blocks**, set the hours and save. You can also remove the daily limit.
+1. Tap **Set my rules** after the example. Nothing is selected yet.
+2. Tap **Edit** to pick a preset or type a limit of 1 to 1,440 minutes per day. For a schedule, tap **Add daily blocks**, set the hours and save. You can also remove the daily limit.
 3. Tap **Continue** to open Apple’s Screen Time request. After granting access, tap **Choose apps & websites**. Expand a category to choose individual items. Whole categories and websites also work.
 4. Review the selection and rules. Tap **Activate protection** to start. If you have no rules, **Save selection** keeps the selection without blocking anything.
 
@@ -47,7 +47,9 @@ The ocean-sunset artwork is adapted from [ascii.rest](https://ascii.rest/ocean-s
 | Daily blocks | None until added |
 | Shared daily limit | 30 minutes total across all selected activity and sessions |
 
-For example, pick Instagram and TikTok. After 20 minutes in Instagram you have 10 minutes left across both apps. At 30 minutes, both are blocked until the next reset. A scheduled block applies even if you have time left. The blocking screen offers only the native button to close the blocked app.
+Pick just Instagram and only your time there counts. Or, for example, set 25 minutes for Instagram, TikTok and Threads. Spend 10 minutes on Instagram and 5 on TikTok and you have 10 left for any of the three. When your time runs out, iOS blocks your selection until the next reset.
+
+A scheduled block applies even if you have time left. The blocking screen offers only the native button to close the blocked app.
 
 - Edit your selection, daily windows, and the allowance at any time, including during a scheduled block.
 - Overnight and overlapping windows are supported. Each window must span at least 15 minutes.
