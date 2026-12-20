@@ -33,7 +33,9 @@ final class AppModel: ObservableObject {
                 windows: screen == "exhausted"
                     ? [BlockWindow(startMinute: 480, endMinute: 720)]
                     : [BlockWindow(startMinute: 360, endMinute: 480), BlockWindow(startMinute: 1260, endMinute: 0)],
-                dailyLimitMinutes: 30)
+                // Show a custom choice on the dashboard, distinct from the
+                // first-run example and the editable default on the rules page.
+                dailyLimitMinutes: ["dashboard", "apps", "allowance"].contains(screen) ? 45 : 30)
             state.advance(to: MockUsage.now, calendar: .autoupdatingCurrent)
             if screen == "exhausted" { state.reachedCycles.insert(state.cycles[0].id) }
             if screen == "revoked" || screen == "pending-without-rules" {
@@ -52,7 +54,7 @@ final class AppModel: ObservableObject {
 
     var snapshot: ProtectionSnapshot { document.active }
     var selection: FamilyActivitySelection? { FamilyActivitySelection() }
-    var editableSelection: SampleChoice? { SampleChoice(includeEntireCategory: true, isEmpty: false) }
+    var editableSelection: SampleChoice? { SampleChoice(includeEntireCategory: true, items: snapshot.policy.selection) }
     var hasSelection: Bool { !snapshot.policy.selection.isEmpty }
     var hasRules: Bool { !snapshot.policy.windows.isEmpty || snapshot.policy.dailyLimitMinutes != nil }
 
@@ -81,31 +83,56 @@ final class AppModel: ObservableObject {
 // Apple tokens or requesting Screen Time permissions on a physical device.
 struct SampleChoice: Equatable {
     let includeEntireCategory: Bool
-    var isEmpty = true
-    var summary: String { isEmpty ? "Nothing selected" : MockSelection.summary }
+    var items = BlockingSelection()
+    var isEmpty: Bool { items.isEmpty }
+    var usesSharedLimit: Bool { items.usesSharedLimit }
+    var summary: String {
+        if isEmpty { return "Nothing selected" }
+        let count = items.applications.count
+        if count == 0 { return MockSelection.summary }
+        return count == 1 ? "1 app" : "\(count) apps"
+    }
 }
 
 extension ProtectionEnvironment {
     static func encodedSelection(_ selection: SampleChoice) throws -> BlockingSelection {
-        BlockingSelection(categories: selection.isEmpty ? [] : MockSelection.tokens)
+        selection.items
     }
 }
 
 struct SampleRows: View {
     let selection: SampleChoice
-    var body: some View { MockSelection.rows }
+    var body: some View {
+        if selection.items.applications.isEmpty {
+            MockSelection.rows
+        } else {
+            ForEach(selection.items.applications.indices, id: \.self) { i in
+                Text("Sample app \(i + 1)")
+            }
+        }
+    }
 }
 
 extension View {
     func samplePicker(isPresented: Binding<Bool>, selection: Binding<SampleChoice>) -> some View {
         sheet(isPresented: isPresented) {
-            VStack(spacing: 20) {
-                Text("Simulator choices").font(.title)
-                Button("Use sample categories") {
-                    selection.wrappedValue.isEmpty = false
-                    isPresented.wrappedValue = false
+            ScrollView {
+                VStack(spacing: 24) {
+                    Text("Simulator choices").font(.title)
+                    Button("Use sample categories") {
+                        selection.wrappedValue.items = BlockingSelection(categories: MockSelection.tokens)
+                        isPresented.wrappedValue = false
+                    }
+                    ForEach([1, 3], id: \.self) { count in
+                        Button(count == 1 ? "Use one app" : "Use three apps") {
+                            let apps = (1...count).map { Data("app-\($0)".utf8) }
+                            selection.wrappedValue.items = BlockingSelection(applications: apps)
+                            isPresented.wrappedValue = false
+                        }
+                    }
+                    Button("Cancel") { isPresented.wrappedValue = false }
                 }
-                Button("Cancel") { isPresented.wrappedValue = false }
+                .padding()
             }
         }
     }

@@ -14,12 +14,12 @@ No subscription, account, analytics, advertising, or server. Built with SwiftUI 
 
 ## Screenshots
 
-Daywell 1.1.4 with sample selections and activity. [View all five screenshots](publishing/screenshots/contact-sheet.png).
+This branch previews the next update with sample selections and activity. [View all five screenshots](publishing/next-update/screenshots/contact-sheet.png) or see [the submitted 1.1.4 screenshots](publishing/screenshots/contact-sheet.png).
 
 <p>
-  <img src="publishing/screenshots/6.3-inch/02-shared-limit.png" alt="First run showing 20 minutes spent in one app and 10 left across both" width="250">
-  <img src="publishing/screenshots/6.3-inch/05-privacy.png" alt="Set a daily limit or block apps on a schedule before granting Screen Time access" width="250">
-  <img src="publishing/screenshots/6.3-inch/01-bedtime.png" alt="Dashboard with the next scheduled block and today's usage" width="250">
+  <img src="publishing/next-update/screenshots/6.3-inch/02-shared-limit.png" alt="First run explaining that you set the limit and choose one app or several" width="250">
+  <img src="publishing/next-update/screenshots/6.3-inch/05-privacy.png" alt="Set a daily limit or block apps on a schedule before granting Screen Time access" width="250">
+  <img src="publishing/next-update/screenshots/6.3-inch/01-bedtime.png" alt="Dashboard with a custom 45-minute limit and the next scheduled block" width="250">
 </p>
 
 ## Features

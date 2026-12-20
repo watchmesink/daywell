@@ -20,10 +20,16 @@ struct SetupView: View {
     }
 
     var body: some View {
+        GeometryReader { proxy in
+            setup(compactArtwork: proxy.size.height < 720)
+        }
+    }
+
+    private func setup(compactArtwork: Bool) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 if step == .example {
-                    OceanSunsetBackdrop()
+                    OceanSunsetBackdrop(compact: compactArtwork)
                         .frame(maxWidth: 560)
                         .frame(maxWidth: .infinity)
                         .padding(.bottom, -32)
@@ -115,11 +121,13 @@ struct SetupView: View {
             title("Just one more reel?")
             Text("You open Instagram to reply to a friend. Twenty minutes later, you’re still scrolling.")
                 .lineSpacing(3)
+            Text("Set your own daily limit for one app or several.")
+                .fontWeight(.medium).fixedSize(horizontal: false, vertical: true)
         }
         Card(padding: 16) {
             VStack(alignment: .leading, spacing: 12) {
                 SectionHeading(title: "Example")
-                Text("30 minutes for two apps")
+                Text("A 30-minute limit")
                     .font(.system(.title3, design: .rounded, weight: .semibold))
                 GeometryReader { proxy in
                     HStack(spacing: 3) {
@@ -130,10 +138,10 @@ struct SetupView: View {
                 .frame(height: 10).accessibilityHidden(true)
                 VStack(spacing: 8) {
                     exampleRow("Instagram", "20 min used", Brand.sunset)
-                    exampleRow("Either app", "10 min left", Brand.action)
+                    exampleRow("Time left", "10 min", Brand.action)
                 }
                 Divider()
-                Text("Switch to TikTok and the clock keeps running. At 30 minutes, Daywell blocks both apps until the daily reset.")
+                Text("If you picked TikTok and Threads too, those 10 minutes are shared. When they’re up, Daywell blocks your selection until the daily reset.")
                     .font(.subheadline).foregroundStyle(DaywellText.detail).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -162,7 +170,7 @@ struct SetupView: View {
     @ViewBuilder private var rules: some View {
         VStack(alignment: .leading, spacing: 10) {
             title("When do you want to stop?")
-            Text("Pick a daily limit, block scrolling at bedtime, or use both. You’ll choose the apps next.")
+            Text("Set a daily limit, block apps on a schedule, or use both. You’ll choose the apps next.")
                 .lineSpacing(3)
         }
         RulesCard(sheet: $sheet)
@@ -191,11 +199,11 @@ struct SetupView: View {
 
     @ViewBuilder private var choose: some View {
         VStack(alignment: .leading, spacing: 10) {
-            title(selection.isEmpty ? "Which app pulls you in?" : "Review your choices")
+            title(selection.isEmpty ? "What do you open without thinking?" : "Review your choices")
             if selection.isEmpty {
-                Text("Try the app you open without thinking. In Apple’s picker, expand a category and select Instagram, TikTok or Threads.")
+                Text("Pick one app or several. In Apple’s picker, expand a category to choose individual apps or websites.")
                     .lineSpacing(3)
-                Text("Picking a whole category includes everything in it. You can also choose websites.")
+                Text("Picking a whole category includes everything in it.")
                     .font(.subheadline).foregroundStyle(DaywellText.detail)
             }
         }
@@ -214,12 +222,15 @@ struct SetupView: View {
                     SelectionRows(selection: selection)
                 }
             }
-            RulesCard(sheet: $sheet, reviewing: true)
+            RulesCard(sheet: $sheet, reviewSharesLimit: selection.usesSharedLimit)
             if model.hasRules {
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Before you start", systemImage: "lock").font(.headline)
                     if let minutes = model.snapshot.policy.dailyLimitMinutes {
-                        Text("Everything you picked shares \(minutes) min a day. Earlier use today may count, so blocking could start now. Raising or removing the limit waits until the next reset.")
+                        let limit = selection.usesSharedLimit
+                            ? "Everything you picked shares \(minutes) min a day."
+                            : "Your daily limit is \(minutes) min."
+                        Text("\(limit) Earlier use today may count, so blocking could start now. Raising or removing the limit waits until the next reset.")
                     }
                     if !model.snapshot.policy.windows.isEmpty {
                         Text("Daily blocks apply at the times you chose. If you’re in a block now, it starts as soon as you confirm.")

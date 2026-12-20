@@ -5,16 +5,19 @@ struct RulesCard: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var sheet: EditorSheet?
-    var reviewing = false
+    // At review time the picker's draft has not been saved in the model yet.
+    var reviewSharesLimit: Bool?
+    private var reviewing: Bool { reviewSharesLimit != nil }
 
     var body: some View {
         let policy = model.snapshot.policy
+        let shared = reviewSharesLimit ?? policy.selection.usesSharedLimit
         Card(padding: 16) {
             VStack(alignment: .leading, spacing: 12) {
                 if let minutes = policy.dailyLimitMinutes {
                     editButton(.limit, label: "Edit daily limit") {
                         VStack(alignment: .leading, spacing: 6) {
-                            SectionHeading(title: "Shared daily limit")
+                            SectionHeading(title: shared ? "Shared daily limit" : "Daily limit")
                             Text("\(minutes) min / day")
                                 .font(.system(.title2, design: .rounded, weight: .semibold)).monospacedDigit()
                         }
@@ -25,9 +28,10 @@ struct RulesCard: View {
                             .font(.footnote).foregroundStyle(Brand.action)
                     }
                     if !reviewing {
+                        let explanation = shared ? "Time adds up across your selection. " : ""
                         Text(model.hasSelection
-                             ? "Time adds up across your selection. Increasing or removing the limit waits until the next reset."
-                             : "One limit for everything you pick. You can change or remove it before you start.")
+                             ? "\(explanation)Increasing or removing the limit waits until the next reset."
+                             : "Tap Edit to enter your own number of minutes or remove the limit. If you pick several apps, they share this time.")
                             .font(.subheadline).foregroundStyle(DaywellText.detail)
                     }
                 } else {

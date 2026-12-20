@@ -1,3 +1,4 @@
+import BlockingCore
 import SwiftUI
 import FamilyControls
 import ManagedSettings
@@ -18,7 +19,17 @@ struct SelectionRows: View {
     }
 }
 
+extension BlockingSelection {
+    var usesSharedLimit: Bool {
+        !categories.isEmpty || applications.count + webDomains.count > 1
+    }
+}
+
 extension FamilyActivitySelection {
+    var usesSharedLimit: Bool {
+        !categoryTokens.isEmpty || applicationTokens.count + webDomainTokens.count > 1
+    }
+
     var orderedApplicationTokens: [ApplicationToken] { Self.ordered(applicationTokens) }
     var orderedCategoryTokens: [ActivityCategoryToken] { Self.ordered(categoryTokens) }
     var orderedWebDomainTokens: [WebDomainToken] { Self.ordered(webDomainTokens) }
@@ -70,11 +81,12 @@ enum Brand {
 /// Full scene with no side margins; only its top and bottom dissolve into the page.
 struct OceanSunsetBackdrop: View {
     var animated = true
+    var compact = false
 
     var body: some View {
         Group {
             if animated {
-                OceanSunsetArtwork()
+                OceanSunsetArtwork(contentMode: compact ? .scaleAspectFill : .scaleAspectFit)
                     .mask {
                         LinearGradient(stops: [
                             .init(color: .clear, location: 0),
@@ -88,7 +100,7 @@ struct OceanSunsetBackdrop: View {
                 Image("LaunchArtwork").resizable().scaledToFit()
             }
         }
-        .aspectRatio(2, contentMode: .fit)
+        .aspectRatio(compact ? 3.6 : 2, contentMode: .fit)
         .frame(maxWidth: .infinity)
         .accessibilityHidden(true)
     }

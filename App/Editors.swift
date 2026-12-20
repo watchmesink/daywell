@@ -51,7 +51,7 @@ struct ApplicationEditor: View {
                         LabeledContent("Every day", value: "\(timeLabel(window.startMinute)) – \(timeLabel(window.endMinute))")
                     }
                     if let minutes = model.snapshot.policy.dailyLimitMinutes {
-                        LabeledContent("Shared daily limit", value: "\(minutes) min")
+                        LabeledContent(selection.usesSharedLimit ? "Shared daily limit" : "Daily limit", value: "\(minutes) min")
                     }
                     if !model.hasRules {
                         Text("No rules set").foregroundStyle(DaywellText.detail)
@@ -253,7 +253,7 @@ struct LimitEditor: View {
                         }
                     }
                 } footer: {
-                    Text("All your selected apps and websites share this time. Once it’s used, they’re blocked until the next reset.")
+                    Text("If you pick several apps or websites, they share this time. When it runs out, Daywell blocks your selection until the next reset.")
                         .foregroundStyle(DaywellText.detail)
                 }
                 Section {

@@ -5,7 +5,8 @@ import UniformTypeIdentifiers
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let inputs = root.appendingPathComponent("build/store-captures")
-let output = root.appendingPathComponent("publishing/screenshots")
+// Keep the verified 1.1.4 submission and its checksums intact.
+let output = root.appendingPathComponent("publishing/next-update/screenshots")
 let rgb = CGColorSpace(name: CGColorSpace.sRGB)!
 let sizes = [("6.3-inch", 1206, 2622), ("6.9-inch", 1320, 2868)]
 
@@ -21,8 +22,8 @@ let slides = [
           detail: "Block apps on a schedule.\nNo skip button.",
           sky: [0x17142e, 0x332045, 0xc06365, 0x462947, 0x151326], highlight: 0xffc28c),
     Slide(name: "02-shared-limit", source: "setup-light",
-          headline: "One limit", accent: "across apps.",
-          detail: "Set 30 minutes for two apps.\nSwitching apps won’t reset the clock.",
+          headline: "One app", accent: "or several.",
+          detail: "Set your own daily limit.\nSwitching apps won’t reset it.",
           sky: [0xfff1dc, 0xffe6c6, 0xffb58f, 0xf1b0a7, 0xd89590], highlight: 0x99392a),
     Slide(name: "03-what-to-block", source: "apps-light",
           headline: "Block apps", accent: "and websites.",

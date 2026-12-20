@@ -60,6 +60,9 @@ final class SetupTests: DaywellUITestCase {
     func testRealAppDraftSurvivesRelaunchAndCancellation() {
         launch()
         assertText("Just one more reel")
+        let start = app.buttons["setup-start"]
+        XCTAssertTrue(start.isHittable && app.frame.contains(start.frame),
+                      "Set my rules should fit on the first screen at the default text size")
         capture("01-example")
         tap("setup-start")
         assertText("Why Screen Time")
@@ -140,16 +143,18 @@ final class SetupTests: DaywellUITestCase {
         launch(largeText: true)
         assertText("Just one more reel")
         assertText("Step 1 of 3")
-        for (name, time) in [("Instagram", "20 min used"), ("Either app", "10 min left")] {
+        assertText("Set your own daily limit for one app or several.")
+        for (name, time) in [("Instagram", "20 min used"), ("Time left", "10 min")] {
             let pair = NSPredicate(format: "label CONTAINS[c] %@ AND label CONTAINS[c] %@", name, time)
             XCTAssertTrue(app.descendants(matching: .any).matching(pair).firstMatch.exists,
                           "The accessibility tree must associate \(name) with \(time)")
         }
-        assertText("Switch to TikTok")
+        assertText("If you picked TikTok and Threads too")
         capture("05-large-type")
         tap("setup-start")
         assertText("Why Screen Time")
         XCTAssertEqual(app.buttons["edit-limit"].label, "Edit daily limit")
+        assertText("enter your own number of minutes")
         XCTAssertEqual(app.buttons["edit-limit"].value as? String, "30 minutes per day")
         reveal(app.buttons["setup-continue"])
         capture("06-large-type-permission")
@@ -176,11 +181,43 @@ final class SetupTests: DaywellUITestCase {
     }
 
     // The following tests use the separate simulator-only sample picker.
+    func testCustomLimitForOneOrSeveralApps() {
+        for (choice, label, minutes) in [("Use one app", "1 app", "17"), ("Use three apps", "3 apps", "25")] {
+            launch("setup")
+            tap("setup-start")
+            tap("edit-limit")
+            let field = app.textFields["limit-minutes"]
+            XCTAssertTrue(field.waitForExistence(timeout: 10))
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.99, dy: 0.5)).tap()
+            let count = (field.value as? String ?? "").count
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: count) + minutes)
+            tap("Save")
+            tap("setup-continue")
+            tap("setup-picker")
+            tap(choice)
+            assertText("Review your choices")
+            XCTAssertTrue(app.buttons["setup-picker"].label.contains(label))
+            let single = label == "1 app"
+            let daily = "Your daily limit is \(minutes) min."
+            assertText(single ? daily : "shares \(minutes) min a day")
+            if single { XCTAssertFalse(text("shares").exists) }
+            capture("choice-\(minutes)-minutes")
+            tap("setup-activate")
+            assertText("Daily limit active")
+            assertText(single ? daily : "Your selection shares \(minutes) min a day")
+            if single { XCTAssertFalse(text("shares").exists) }
+            XCTAssertTrue(app.buttons["edit-application"].label.contains(label))
+            XCTAssertEqual(app.buttons["edit-limit"].value as? String, "\(minutes) minutes per day")
+            app.terminate()
+        }
+    }
+
     func testExampleToActivationAndEdit() {
         launch("setup")
         tap("setup-start")
         tap("setup-continue")
-        assertText("Which app pulls you in")
+        assertText("What do you open without thinking?")
+        assertText("Pick one app or several")
         capture("07-choose")
         XCTAssertFalse(app.buttons["setup-activate"].exists)
         tap("setup-picker")

@@ -68,7 +68,7 @@ Upload the five numbered PNGs from each display folder in order. The contact she
 
 The [medium](screenshots/6.3-inch/) and [large](screenshots/6.9-inch/) sets are 1206 × 2622 and 1320 × 2868. The preview target uses the app’s SwiftUI views with sample data. No personal activity is depicted. The [original UX walkthrough](ux-review.md) records the starting point and measurement plan.
 
-Rebuild on a Mac with Xcode, XcodeGen and an iPhone 17 Pro simulator at 1206 × 2622.
+To reproduce the submitted layout, use the [1.1.4 branch](https://github.com/watchmesink/daywell/tree/codex/release-1.1.4) on a Mac with Xcode, XcodeGen and an iPhone 17 Pro simulator at 1206 × 2622. The script on the follow-up branch builds the [next update](next-update/README.md) in a separate folder.
 
 ```sh
 DEVICE="<dedicated simulator UDID>" bash scripts/make-store-captures.sh

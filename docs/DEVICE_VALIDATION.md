@@ -5,8 +5,8 @@ A simulator build and core tests cannot verify Apple's authorization, callback d
 ## Setup
 
 1. Install a development-signed build with all extensions and entitlements.
-2. On a fresh install, check the Instagram and TikTok example. Tap **Set my rules**, set a two-minute limit and add a block of at least 15 minutes that starts shortly in the future. Verify this creates no selection. On an existing install with a saved selection, verify the dashboard opens instead.
-3. Tap **Continue**, grant Screen Time access and tap **Choose apps & websites**. Review the selection and rules before pressing **Activate protection**. Use two expendable test apps. On independent test runs, try a category only and a website only. Avoid selecting apps needed for everyday use.
+2. On a fresh install, check that the scrolling example leads to **Set my rules**. Enter a two-minute limit to speed up the test and add a block of at least 15 minutes that starts shortly in the future. Verify this creates no selection. On an existing install with a saved selection, verify the dashboard opens instead.
+3. Tap **Continue**, grant Screen Time access and tap **Choose apps & websites**. Review the selection and rules before pressing **Activate protection**. Use one expendable test app. On separate runs try three apps, one category and one website. Avoid selecting apps needed for everyday use.
 4. Record whether Screen Time “Share Across Devices” is enabled. Keep it off for an isolated-device timing check.
 5. Note any selected activity earlier today: it counts toward the shared threshold. Do not infer a timing bug just because earlier use exhausts the two-minute allowance immediately.
 
@@ -15,6 +15,8 @@ A simulator build and core tests cannot verify Apple's authorization, callback d
 | Check | Expected result | Result / observed delay |
 | --- | --- | --- |
 | Cancel and resume | Cancelling Apple's picker leaves the app unprotected. Returning to the rules and continuing preserves choices until confirmation. Closing the authorization request shows how to retry | Pending |
+| Custom minutes and a single app or website | The number you type appears at review and on the dashboard. Only the chosen item counts and the limit is labelled “Daily limit” | Pending |
+| Three apps on one limit | Review and the dashboard show “Shared daily limit”. Switching between the selected apps uses the remaining time. Opening an unselected app does not reduce that time | Pending |
 | Overlap a block and an exhausted limit | The dashboard explains both. Ending one restriction leaves the other in force | Pending |
 | Reopen an unchanged pending edit during an overnight block | Saving again after midnight keeps its original effective time | Pending |
 | Grant / deny permission | Denial shows a recoverable access state; approval permits activation | Pending |

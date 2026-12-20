@@ -41,7 +41,7 @@ final class AccessibilityTests: DaywellUITestCase {
         launch("setup")
         tap("setup-start")
         tap("setup-continue")
-        assertText("Which app pulls you in?")
+        assertText("What do you open without thinking?")
         try audit("choose")
         chooseTargets()
         try audit("review")

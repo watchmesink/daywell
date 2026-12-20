@@ -161,7 +161,9 @@ struct ContentView: View {
             } else if !model.hasRules {
                 Text("Nothing is blocked. Add a daily limit or a schedule below.").font(.subheadline)
             } else if let minutes = model.snapshot.policy.dailyLimitMinutes {
-                Text("Your selection shares \(minutes) min a day.").font(.subheadline)
+                Text(decision.selection.usesSharedLimit
+                     ? "Your selection shares \(minutes) min a day."
+                     : "Your daily limit is \(minutes) min.").font(.subheadline)
             }
         }
     }

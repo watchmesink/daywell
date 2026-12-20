@@ -4,6 +4,8 @@ This folder contains text ready to enter in Apple Developer and App Store Connec
 
 ## Current status
 
+The [next update](next-update/README.md) previews revised setup screens, new artwork and What’s New. The branch keeps the 1.1.4 version settings for local comparison. Assign a new version and build number before uploading a future build.
+
 On December 20, 2026 Apple accepted **1.1.4 (12)** for review. At submission the state was **Waiting for Review** with automatic release after approval. See [the release record](release-1.1.4.md), [App Review](https://appstoreconnect.apple.com/apps/6820666833/distribution/reviewsubmissions/details/abe9eece-89ca-4cb9-9277-9b08befeb31e), [submitted listing](app-store-listing.md), [screenshots](screenshots/contact-sheet.png), [updated support](https://daywell-support.melnikovglebdm.chatgpt.site/support) and [Reddit plan](reddit-1.1.4.md).
 
 ## Earlier releases and setup history

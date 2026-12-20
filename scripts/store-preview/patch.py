@@ -29,7 +29,7 @@ for name in ['SetupView.swift', 'Editors.swift']:
     ])
 
 patch('ContentView.swift', [
-    ('Text(selection.summary)', 'Text(MockSelection.summary)'),
+    ('Text(selection.summary).font(.subheadline)', 'Text(model.editableSelection?.summary ?? "Nothing selected").font(.subheadline)'),
     ('if let selection = model.selection {', 'if model.selection != nil {'),
     # A simulator selection has no real Screen Time tokens. Show the same report
     # views using explicit fixture values, preserving their layout and modifiers.

@@ -2,6 +2,23 @@
 
 The [post-submission accessibility review](ACCESSIBILITY.md) compares build 12 with the follow-up, including the pending-removal wording, remaining audit findings and screenshots at the largest text size.
 
+## Follow-up · Custom minutes and selection size
+
+The [next update](../publishing/next-update/README.md) explains the choices before showing the example. No apps are preselected. The rules engine is unchanged from the submitted build.
+
+| First screen on an iPhone SE | 17 minutes for one app | 25 minutes for three apps |
+| --- | --- | --- |
+| <img src="assets/setup/intro.png" width="220" alt="The Set my rules button fits below the example at the default text size"> | <img src="assets/setup/single.png" width="220" alt="Review shows Daily limit and 17 minutes for one sample app"> | <img src="assets/setup/shared.png" width="220" alt="Review shows Shared daily limit and 25 minutes across three sample apps"> |
+
+During testing, the extra sentence pushed the first button below the fold on the SE. The compact artwork now leaves the entire button visible at the standard text size. Review and dashboard copy distinguish a single app or website from a shared limit. A whole category always uses the shared explanation.
+
+- [Selection tests](../Tests/BlockingCoreTests/SelectionTests.swift) cover every pairing of 1, 2, 3, 10 and 50 apps with 1, 17, 25, 30, 65 and 1,440 minutes. Each of the 30 cases produced no monitor before selection, one budget monitor for the current day covering precisely the selected apps, and a fresh allowance at the next reset after a simulated threshold event. A separate boundary check accepted 50 apps, 50 websites and 50 categories together. A 51st item of any one type was rejected.
+- All 108 core tests passed in both Debug and Release. The optimized run included 10,000 schedule and edit scenarios and 3,544 local-day boundaries across 443 time zones.
+- The [user interface tests](../Tests/DaywellUITests/SetupTests.swift) type custom values, choose one sample app for 17 minutes or three for 25, and check both the review screen and the dashboard. The simulator fixture supplies the picker and synthetic selections. The first screen and custom-minute editor also run in the Release app.
+- All three [upgrade checks](../Tests/UpgradeUITests/UpgradeChecks.swift) passed on an independent iPhone 16 simulator. The follow-up still uses the local 1.1.4 (12) version settings. It is separate from the archive sent to Apple.
+
+The earlier results below refer to the submitted build. Real authorization, selection and blocking still need a [physical iPhone](DEVICE_VALIDATION.md).
+
 ## Daywell 1.1.4 (12) · December 20, 2026
 
 The [release record](../publishing/release-1.1.4.md) links the signing audit, submitted fields, screenshots and review receipt. Tests ran with Xcode 27.3 (27C47), XcodeGen 2.45.4 and iOS 27.3 simulators. The app deployment target remains iOS 17.4.

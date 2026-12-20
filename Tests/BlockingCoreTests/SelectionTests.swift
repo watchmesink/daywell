@@ -10,6 +10,38 @@ final class SelectionTests: XCTestCase {
     private let categoriesOnly = BlockingSelection(categories: [selectedCategory])
     private let websitesOnly = BlockingSelection(webDomains: [selectedWebsite])
 
+    func testCustomTimeIsSharedByTheExactAppsChosenAtSetup() throws {
+        let cal = calendar()
+        for count in [1, 2, 3, 10, 50] {
+            let selection = BlockingSelection(applications: (1...count).map { Data("app-\($0)".utf8) })
+            for minutes in [1, 17, 25, 30, 65, 1440] {
+                var state = ProtectionSnapshot()
+                try state.apply(.limit(minutes), at: now, calendar: cal)
+                XCTAssertTrue(state.policy.selection.isEmpty)
+                XCTAssertTrue(MonitorSpec.plan(for: state).isEmpty)
+                try state.apply(.selection(selection), at: now, calendar: cal)
+                let today = try XCTUnwrap(state.currentCycle(at: now))
+                let budgets = MonitorSpec.plan(for: state).filter { monitor in
+                    guard case let .budget(cycle, targets, threshold) = monitor.kind else { return false }
+                    XCTAssertEqual(targets, selection)
+                    XCTAssertEqual(threshold, minutes)
+                    return cycle == today
+                }
+                XCTAssertEqual(budgets.count, 1, "One daily threshold should cover all \(count) apps")
+                XCTAssertFalse(state.decision(at: now, calendar: cal).isBlocked)
+                // Simulate delivery of the matching system event, not elapsed device usage.
+                let activity = try XCTUnwrap(budgets.first?.name)
+                state.receiveThreshold(activity: activity, event: MonitorSpec.limitEvent, at: now)
+                let shield = state.decision(at: now, calendar: cal)
+                XCTAssertTrue(shield.budgetExhausted)
+                XCTAssertEqual(shield.selection, selection)
+                state.advance(to: today.end, calendar: cal)
+                XCTAssertFalse(state.decision(at: today.end, calendar: cal).isBlocked)
+                XCTAssertEqual(state.policy.dailyLimitMinutes, minutes)
+            }
+        }
+    }
+
     func testCategoryOnlyAndWebsiteOnlySelectionsHaveSchedulesAndSharedBudgets() throws {
         let mixed = BlockingSelection(applications: [selectedApp], categories: [selectedCategory], webDomains: [selectedWebsite])
         for selection in [categoriesOnly, websitesOnly, mixed] {
@@ -123,6 +155,13 @@ final class SelectionTests: XCTestCase {
             XCTAssertThrowsError(try invalid.validate()) { XCTAssertEqual($0 as? RuleError, .invalidSelection) }
         }
         let fifty = (0..<50).map { Data("site-\($0)".utf8) }
+        let full = BlockingSelection(applications: fifty, categories: fifty, webDomains: fifty)
+        XCTAssertNoThrow(try full.validate())
+        for extra in [BlockingSelection(applications: [selectedApp]), categoriesOnly, websitesOnly] {
+            XCTAssertThrowsError(try full.union(extra).validate()) {
+                XCTAssertEqual($0 as? RuleError, .tooManySelections)
+            }
+        }
         var state = ProtectionSnapshot()
         state.policy.windows = sampleWindows
         try state.apply(.selection(.init(webDomains: fifty)), at: now, calendar: calendar())
