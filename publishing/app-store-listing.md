@@ -1,77 +1,78 @@
-# App Store listing draft
+# Daywell 1.1.4 · English (US)
 
-| Field | Current / proposed value |
-| --- | --- |
-| Platform | iOS (iPhone) |
-| Bundle ID | dev.glebmelnikov.InstaBlock |
-| Name | Daywell: Simple App Blocker (27/30). Replaces “Daywell: Control Screen time”; “Daywell” alone was unavailable. |
-| Subtitle | Screen time, simple & private (29/30) |
-| Promotional text | Pick the apps that eat your time, set a daily routine, and let iOS keep it in place. No account, no ads, no analytics. Open source. |
-| Primary category | Productivity |
-| Price | Free ($0.00), saved in App Store Connect for all 175 territories on October 9, 2026. |
-| Age rating | Apple-calculated 9+ in 172 regions, with country-specific ratings elsewhere |
-| Copyright | 2026 Daywell contributors |
-| Version | 1.1.1 (8), submitted October 18, 2026 at 15:23 UTC; Waiting for Review, automatic release after approval |
-| Minimum OS | iOS 17.4 |
-| Keywords | focus,distraction,doomscrolling,social media,limit,schedule,routine,wellbeing,habit,productivity (96/100; avoids repeating name and subtitle words) |
-| Privacy Policy URL | https://daywell-support.tunedtoast2.chatgpt.site/privacy.html |
-| Public support email | melnikovglebdm@gmail.com |
-| Support URL | https://daywell-support.tunedtoast2.chatgpt.site/support.html |
+[App Store Connect](https://appstoreconnect.apple.com/apps/6820666833/distribution/ios/version/inflight) · [App Review notes](app-review-notes.md) · [Screenshot preview](screenshots/contact-sheet.png)
+
+## Name
+
+Daywell: Stop Scrolling
+
+## Subtitle
+
+App Blocker with Daily Limits
+
+## Promotional text
+
+You opened one app to reply to a message. Twenty minutes later, you’re still scrolling. Set one limit across your feeds or block them at bedtime.
+
+## Keywords
+
+screen time,website,schedule,focus,social media,study,bedtime,doomscrolling,digital detox,control
 
 ## Description
 
-Make room for your day.
+Give yourself 30 minutes a day across two social apps. Spend 20 minutes in one and you have 10 left across both. Switching apps doesn’t restart the clock.
 
-Daywell is a simple, private app blocker for iPhone. Choose the apps that eat your time, set a daily routine, and let Apple’s Screen Time keep it in place. No account, no subscription, no ads.
+When you reach your limit, Daywell blocks everything you picked until the daily reset. There’s no skip button.
 
-SIMPLE BY DESIGN
-• Pick apps, whole categories, or websites in Apple’s private Screen Time picker.
-• Add up to seven daily block windows, including overnight.
-• Set one shared daily allowance that counts time across everything you selected.
-• Use blocks, an allowance, or both.
-• See what’s blocked, when, and today’s usage on one dashboard.
+Want to keep your evenings clear? Set a block from 10 pm to 7 am. It runs every night, even if you have time left. You can use a schedule on its own or combine it with a daily limit.
 
-PRIVATE. NO ACCOUNT.
-• Nothing to sign up for and nothing to sign in to.
-• Daywell never sees which apps you chose; iOS gives it only opaque tokens.
-• No server, no analytics, no tracking, no advertising. Your rules stay on your iPhone.
+Getting started
 
-FREE, WITH NOTHING TO UNLOCK
-• No subscription, no in-app purchases, no trial that expires.
-• Open source under the MIT license.
+• Set your daily limit or schedule up to seven blocks a day.
+• Give Daywell Screen Time access. Choose individual apps, websites or whole categories in Apple’s picker.
+• Review your choices before you turn on blocking. Earlier use today may count.
 
-BUILT TO HOLD
-• Tightening a limit applies immediately. Loosening one waits until the next day, so a weak moment can’t undo your plan.
-• When a block is active, iOS shows a blocking screen with a native button to close the app and no skip option.
+The dashboard shows your next block and how much time you’ve spent on your selection. You can also compare today’s total iPhone screen time with your average over the previous seven days.
 
-Daywell requires Screen Time access on iOS 17.4 or later. You can turn it off in Settings or uninstall the app at any time. iOS controls Screen Time callbacks, so activity updates and blocking can be delayed.
+Changing your rules
 
-## What’s New in 1.1.1
+You can lower a limit or add an app right away. Raising or removing a limit takes effect at the next daily reset. Removing an app or shortening a block waits until the reset and the end of any block that spans it. Check Upcoming changes to see the exact time or cancel a pending edit.
 
-• Corrected today's usage to show time in your selected apps, categories, and websites.
-• Added total screen time with a comparison to your previous seven-day average.
-• Improved dashboard scrolling and simplified the blocked-activity card.
-• Restored native blocking-screen button colors and a consistent dark app icon.
+Privacy
+
+Daywell is free and open source. There are no accounts, subscriptions, in-app purchases, ads or trackers. Your rules stay on your iPhone. If something goes wrong, you choose whether to share a diagnostic report.
+
+Requires iOS 17.4 or later and Screen Time access. iOS can delay usage reports and blocking. You can turn off access in Settings or uninstall Daywell.
+
+## What’s New
+
+New to Daywell? Try a 30-minute example with two apps, set your own rules and review what will be blocked before you start.
+
+The dashboard now shows when your next block starts or ends. When you edit a rule, you can see when the change will take effect.
+
+We fixed a bug that could postpone an overnight change by a day if you saved it again after midnight. We also fixed reset times and weekly comparisons in time zones that skip midnight.
 
 ## Screenshots
 
-Six slides in `publishing/screenshots/`, alternating light and dark appearance, at 1206 × 2622 (`6.3-inch/`, the iPhone with Dynamic Island medium slot) and 1320 × 2868 (`6.9-inch/`). RGB PNG, no alpha. Upload in file-name order.
+Upload the five numbered PNGs from each display folder in order. The contact sheet is a preview only.
 
-| # | Value | Headline | Screen |
-| --- | --- | --- | --- |
-| 1 | Simplicity | Choose the apps. That’s it. | Selection editor, light |
-| 2 | Private, no account | No account. No sign-in. | Dashboard, dark |
-| 3 | Core feature | One allowance, shared. | Allowance editor, light |
-| 4 | Simplicity | Simple by design. | Dashboard, light |
-| 5 | Privacy | Private by default. | Selection editor, dark |
-| 6 | Your routine | Your time. Your routine. | Allowance editor, dark |
+| Position | User question | Screen |
+| --- | --- | --- |
+| 01 | Can I stop scrolling at bedtime? | Dark dashboard with the next block at 21:00 |
+| 02 | Does switching apps start a new timer? | First-run example with 20 minutes used and 10 left |
+| 03 | What can I block? | Selection editor with three sample categories |
+| 04 | How much time have I spent? | Selected activity and total iPhone screen time with a seven-day comparison |
+| 05 | Do I need an account? | Rules and the Screen Time disclosure |
 
-To regenerate: `bash scripts/make-store-captures.sh` renders the real app views on the iPhone 17 Pro simulator into `build/store-captures/`, then `python3 scripts/make-store-screenshots.py` composes the slides. The simulator can’t authorize Screen Time or create activity tokens, so `scripts/store-preview/Fixture.swift` supplies a sample routine and usage values, plus Social, Entertainment, and Games tiles in the selection editor. The capture script reuses the production report views. The status bar and sample routine are fixed at 09:41.
+The [medium](screenshots/6.3-inch/) and [large](screenshots/6.9-inch/) sets are 1206 × 2622 and 1320 × 2868. The preview target uses the app’s SwiftUI views with sample data. No personal activity is depicted. The [original UX walkthrough](ux-review.md) records the starting point and measurement plan.
 
-## Information to enter in App Store Connect
+Rebuild on a Mac with Xcode, XcodeGen and an iPhone 17 Pro simulator at 1206 × 2622.
 
-- App privacy: Based on the current code, Daywell does not transmit selected apps or activity to its developer. Check the whole release build before answering Apple's data collection questionnaire. The public privacy policy URL is listed above.
-- Age rating: Questionnaire completed from the current app content. Apple calculated 9+ in most regions; confirm this rating before submission.
-- Export compliance: The app's Info plist declares `ITSAppUsesNonExemptEncryption = false`. Answer App Store Connect's export questions consistently with the shipped build.
-- Review contact: The saved form contains the first name, last name, email, and phone. On October 9, the phone field was confirmed populated and browser-valid without reading or recording the number.
-- Availability: App Store Connect currently covers 175 territories. Mac and Vision Pro compatibility distribution were disabled and saved on October 9. Complete EU trader-status compliance before release. The Paid Apps Agreement is not needed for this free app with no in-app purchases.
+```sh
+DEVICE="<dedicated simulator UDID>" bash scripts/make-store-captures.sh
+swift scripts/make-store-screenshots.swift
+```
+
+## Other details
+
+The Home Screen name remains Daywell. The category is Productivity. The version links directly to the updated [support page](https://daywell-support.melnikovglebdm.chatgpt.site/support). The existing [privacy policy URL](https://daywell-support.tunedtoast2.chatgpt.site/privacy.html) redirects to the unchanged privacy page. Apple’s Asset Library names the new files with a `114-` prefix to distinguish them from the earlier draft.

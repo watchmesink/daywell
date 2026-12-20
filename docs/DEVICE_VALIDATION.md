@@ -5,8 +5,8 @@ A simulator build and core tests cannot verify Apple's authorization, callback d
 ## Setup
 
 1. Install a development-signed build with all extensions and entitlements.
-2. Grant Screen Time access and choose two installed apps, a whole category, and a website. Repeat activation with only a category and only a website.
-3. Before activation, set the daily allowance to two minutes and use a scheduled window of **at least 15 minutes** that starts shortly in the future.
+2. On a fresh install, check the Instagram and TikTok example. Tap **Set my rules**, set a two-minute limit and add a block of at least 15 minutes that starts shortly in the future. Verify this creates no selection. On an existing install with a saved selection, verify the dashboard opens instead.
+3. Tap **Continue**, grant Screen Time access and tap **Choose apps & websites**. Review the selection and rules before pressing **Activate protection**. Use two expendable test apps. On independent test runs, try a category only and a website only. Avoid selecting apps needed for everyday use.
 4. Record whether Screen Time “Share Across Devices” is enabled. Keep it off for an isolated-device timing check.
 5. Note any selected activity earlier today: it counts toward the shared threshold. Do not infer a timing bug just because earlier use exhausts the two-minute allowance immediately.
 
@@ -14,6 +14,9 @@ A simulator build and core tests cannot verify Apple's authorization, callback d
 
 | Check | Expected result | Result / observed delay |
 | --- | --- | --- |
+| Cancel and resume | Cancelling Apple's picker leaves the app unprotected. Returning to the rules and continuing preserves choices until confirmation. Closing the authorization request shows how to retry | Pending |
+| Overlap a block and an exhausted limit | The dashboard explains both. Ending one restriction leaves the other in force | Pending |
+| Reopen an unchanged pending edit during an overnight block | Saving again after midnight keeps its original effective time | Pending |
 | Grant / deny permission | Denial shows a recoverable access state; approval permits activation | Pending |
 | Start scheduled window with Daywell closed | Selected apps, sites, and apps/sites in selected categories receive blocking shields | Pending |
 | Category-only / website-only selection | Activation succeeds, rules and usage monitors apply, and choices survive reopening | Pending |

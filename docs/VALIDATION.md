@@ -1,5 +1,56 @@
 # Validation results
 
+## Daywell 1.1.4 (12) · December 20, 2026
+
+The [release record](../publishing/release-1.1.4.md) links the signing audit, submitted fields, screenshots and review receipt. Tests ran with Xcode 27.3 (27C47), XcodeGen 2.45.4 and iOS 27.3 simulators. The app deployment target remains iOS 17.4.
+
+| Test | Result |
+| --- | --- |
+| Baseline Swift package on main | All 93 original tests passed |
+| Regression cases added before fixes | Six of the first seven cases reproduced defects, with 14 failing assertions |
+| Final debug and optimized packages | 107 tests passed in each configuration, including 14 new tests |
+| Extended schedule checks | 10,000 seeded schedules and edits against a minute-by-minute oracle, plus 3,544 local-day boundaries across 443 time zones |
+| Recovery audit | Five simulated-driver scenarios passed, including late callbacks, monitor cleanup, travel and recovery with a concurrent threshold |
+| iPhone SE (3rd generation) | 13 UI tests passed in dark mode. The landscape case passed again with full-screen capture and an explicit on-screen bounds assertion |
+| iPhone 17 Pro | The same 13 UI tests passed in light mode, including the strengthened rotation check |
+| Damaged simulator App Group file | The app showed recovery controls and left the unreadable file unchanged. The empty test draft was restored and checked byte for byte |
+| App and extension builds | Simulator debug and release builds passed. Device archive, App Store export, local package audit and Apple upload succeeded |
+| Store and web checks | Five opaque RGB screenshots in each supported upload size, six version fields checked after reload including the support URL. Website layout checked at 320, 375 and 430 CSS pixels. Both old public links returned matching page content after redirects |
+
+### Behavior found and corrected
+
+| Reproduction | Expected behavior now |
+| --- | --- |
+| Queue a selection removal that waits for a 22:00–07:00 block, reopen at 01:00 and save the same selection | The removal stays at 07:00 that morning |
+| Re-save the unchanged scheduled edit in the same interval | Saving does not add another day to the deadline |
+| Edit a draft in one time zone and make the first selection after traveling | The first budget starts in the activation time zone. Existing active budgets retain their original reset |
+| Use a day whose first valid clock time is 01:00, such as November 4, 2018 in São Paulo | The next day's start is the exact end of that budget. Monitors do not overlap by an hour |
+| Open the seven-day report on that date | Earlier days use their own start times. Known history is included |
+| Look at the reset message the previous day | The message gives the real local reset when midnight is skipped |
+| View 29 minutes and 31 seconds of use with a 30-minute limit | Selected activity displays 29 complete minutes. A short visit, zero use and missing data have distinct displays |
+| Try setup on the SE, rotate the device or increase type size | The normal first button fits the portrait SE and the larger layouts can scroll to the actions. The next step is preserved through rotation |
+
+### Scope and repeatability
+
+On each simulator, six cases run against the actual Daywell Release app. They cover draft persistence after relaunch, cancellation, multiple windows, keyboard entry of 0, 1, 1,440 and 1,441, large text, rotation and the optional report form. Seven more use the separately built preview app with sample Screen Time state. They cover the review step, cancellation, a schedule-only rule, a selection without rules, permission loss and retry, failed save, delayed edits, and overlapping restrictions. See [the test source](../Tests/DaywellUITests/SetupTests.swift) and [the result summary](../publishing/evidence/release-1.1.4-submission.json).
+
+Two initial SE assertions exposed test assumptions. A centered tap put the cursor before a trailing-aligned number, and the form only exposed visible remove controls. The corrected tests verify typed digits and saved windows. Full-device captures replaced app-only snapshots to avoid a rotated-frame crop.
+
+Apple controls individual authorization, the picker, actual usage delivery and shields. A physical phone was unavailable for this release. These remain [device checks](DEVICE_VALIDATION.md). Prior physical-device results below apply to earlier versions only.
+
+```sh
+bash scripts/check.sh
+DAYWELL_SCHEDULE_SAMPLES=10000 swift test -c release
+mkdir -p build/validation
+xcrun swiftc Sources/BlockingCore/*.swift scripts/audit-protection.swift -o build/validation/audit-protection
+build/validation/audit-protection
+DEVICE="<booted dedicated Daywell simulator UDID>" bash scripts/test-ui.sh
+```
+
+The UI script requires XcodeGen and a fresh simulator whose name starts with `Daywell `. The app and a separate preview app are installed on that simulator. The tests edit only the simulator's draft. Screenshots, logs, the local signing configuration and the archive stay out of version control.
+
+## Earlier validation history
+
 Recorded on **2026-10-08**.
 
 ## Completed

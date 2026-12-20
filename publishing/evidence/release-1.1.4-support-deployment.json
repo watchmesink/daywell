@@ -1,0 +1,18 @@
+{
+  "publishedAt": "2026-12-20T13:38:56.033010+00:00",
+  "projectId": "appgprj_6ac7e46400e48191b014440cceb32af2",
+  "siteVersion": 7,
+  "sourceCommit": "df80396e2651f33da51b2c6581916c6c4ecdba12",
+  "deploymentId": "appgdep_6b27da66dccc81918c109c40c1375830",
+  "status": "succeeded",
+  "scope": "Updated only dist/support.html. Public audience, original setup instructions for prior users and privacy page retained.",
+  "url": "https://daywell-support.melnikovglebdm.chatgpt.site/support",
+  "compatibility": {
+    "originalSupportURL": "https://daywell-support.tunedtoast2.chatgpt.site/support.html",
+    "originalPrivacyURL": "https://daywell-support.tunedtoast2.chatgpt.site/privacy.html",
+    "supportHTTP": 200,
+    "privacyHTTP": 200,
+    "redirectedHost": "https://daywell-support.melnikovglebdm.chatgpt.site",
+    "mainContentMatchesRepository": true
+  }
+}

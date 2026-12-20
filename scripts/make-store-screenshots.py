@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Compose App Store screenshots from the captures made by make-store-captures.sh.
+"""Render the historical six-slide design for comparison under build/.
+
+For version 1.1.4 use swift scripts/make-store-screenshots.swift.
 
 Each slide places a headline and subheadline above a framed capture on a sunset
 gradient matching the capture's appearance. Requires Pillow and the macOS system
@@ -12,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = ROOT / 'build/store-captures'
-OUT = ROOT / 'publishing/screenshots'
+OUT = ROOT / 'build/legacy-store-screenshots'
 FONT = '/System/Library/Fonts/SFNS.ttf'
 SOURCE_SIZE = (1206, 2622)
 SIZES = {'6.3-inch': (1206, 2622), '6.9-inch': (1320, 2868)}

@@ -4,6 +4,12 @@ This folder contains text ready to enter in Apple Developer and App Store Connec
 
 ## Current status
 
+On December 20, 2026 Apple accepted **1.1.4 (12)** for review. At submission the state was **Waiting for Review** with automatic release after approval. See [the release record](release-1.1.4.md), [App Review](https://appstoreconnect.apple.com/apps/6820666833/distribution/reviewsubmissions/details/abe9eece-89ca-4cb9-9277-9b08befeb31e), [submitted listing](app-store-listing.md), [screenshots](screenshots/contact-sheet.png), [updated support](https://daywell-support.melnikovglebdm.chatgpt.site/support) and [Reddit plan](reddit-1.1.4.md).
+
+## Earlier releases and setup history
+
+The dated notes below describe their respective builds. Use the 1.1.4 record for the current review instructions and artwork.
+
 - **October 27, 2026:** Version **1.1.1 is live**. The protection-recovery and diagnostic-sharing release **1.1.2 (10)** was uploaded, processed as **VALID**, and **submitted at 16:28:19 UTC (17:28 Berlin time)**. Both the version and submission read back as **Waiting for Review**, with automatic release after approval. All 93 core tests, five audit scenarios, the final simulator sharing/disclosure test, signed archive, and five-bundle IPA/privacy-manifest audit passed. The public privacy policy is updated. Build 9 was superseded before review. [Release notes and evidence](release-1.1.2.md) · [PR #5](https://github.com/watchmesink/daywell/pull/5).
 
 - **October 18, 2026:** Version **1.1 is live**. The bug-fix release **1.1.1 (8)** was uploaded, processed as **VALID**, and **submitted at 15:23:20 UTC (17:23 Berlin time)**. Both the version and submission read back as **Waiting for Review**, with automatic release after approval. It includes corrected usage reporting, dashboard scrolling and presentation, native shield-button styling, and the dark icon fallback. All 62 tests, the signed archive, and the exact exported IPA audit passed; release notes and all 12 updated screenshots were verified. [Release notes and validation](release-1.1.1.md) · [PR #3](https://github.com/watchmesink/daywell/pull/3).

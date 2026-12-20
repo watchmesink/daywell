@@ -1,19 +1,16 @@
-# App Review notes
+# App Review notes for 1.1.4 (12)
 
-Daywell is a self-directed Screen Time app with no login or server. It requires individual Family Controls authorization on a physical iPhone.
+Daywell is a self-directed Screen Time app for iPhone. No login, account, subscription or purchase is required. Please test on a physical iPhone with Screen Time available.
 
-On first launch, tap **Continue** to open Apple's Screen Time authorization sheet. After authorization, tap **Choose what to block**, select apps, categories, or websites in Apple's private Screen Time picker, then tap **Activate protection**.
+First launch in 1.1.4
+1. Tap Set my rules. The two-app example is illustrative. Nothing is selected or blocked yet.
+2. Tap Edit next to Shared daily limit. For a short test, enter 1 or 2 minutes and save. You can also add a daily block lasting at least 15 minutes.
+3. Tap Continue to open Apple’s individual Screen Time authorization request. If already authorized, this step proceeds directly to the selection screen.
+4. Tap Choose apps & websites. In Apple’s picker, expand a category and select a test app. Confirm in the system picker, review the rules, then tap Activate protection.
+5. Use the selected app. When the shared limit is reached, iOS presents the shield. The system button closes the blocked app. Earlier activity today can count and iOS can delay callbacks and usage reports.
 
-For a short test, add a daily block beginning soon and lasting at least 15 minutes, or set the shared allowance to 1–2 minutes. Use a selected app and return after the threshold. Selected activity should receive the system shield; its native button closes the app. iOS controls Device Activity callbacks, so blocking and usage updates may be delayed. Activity from earlier today may already count toward the allowance.
+Existing selections open the dashboard directly. Tap Change to edit a selection or Edit to change a rule. Increasing or removing an active limit waits until the next reset. Other changes that relax protection also wait for any block spanning that reset. Upcoming changes shows the timing. A user can revoke access in Settings or uninstall Daywell.
 
-The device owner can revoke Screen Time permission in Settings or uninstall Daywell. The app has no account or in-app purchases. It uses Apple's Family Controls, Device Activity, and Managed Settings frameworks and stores selections and rules only in its local App Group container.
+The app uses Family Controls, Device Activity and Managed Settings. All five targets use Family Controls and a shared App Group. Exact usage is displayed by Apple’s report extension. The store screenshots use sample categories and usage.
 
-## October 27 update — version 1.1.2 (10)
-
-- Improved recovery after interrupted or failed Screen Time monitor updates. Compatible usage-limit callbacks survive recovery without weakening saved rules or incorrectly exhausting an earlier policy.
-- The dashboard reconciles schedule and daily-reset protection while it remains open, and reset messages show the actual local reset time after travel.
-- Added **Share problem** at the bottom of setup and the dashboard. It opens a form and then Apple's native share sheet with a diagnostic JSON attachment. The user chooses a recipient or cancels; there is no automatic upload, analytics service, or app server.
-- Automatic diagnostics include recent blocking events, rule settings, app/iOS versions, and selection counts. They exclude selected app/website identities, selection tokens, browsing history, and exact Screen Time usage measurements. Anything the user types into the form is included. The public privacy policy describes this optional sharing.
-- The report form prominently displays device uptime before sharing. The app and all extensions include privacy manifests declaring the optional-bug-report uptime reason (3D61.1) and metadata access to files in their own containers (C617.1).
-- Family Controls and the shared App Group remain enabled on the app and all four extensions. Exact usage measurements stay within Apple's report extension.
-- The previously approved neutral **Continue** permission buttons and screenshot wording without pricing references are retained.
+Share problem is optional. It shows a form with device uptime and opens the iOS share sheet. Users choose a recipient or cancel. There is no automatic upload. The diagnostic attachment contains rule values, selection counts and recent events. It excludes selection tokens, app and website names, browsing history and exact usage measurements from the automatic logs. Text typed by the user is included.

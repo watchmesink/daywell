@@ -27,7 +27,7 @@ Before reusing a simulator, check for earlier Daywell builds with a different bu
 
 ## First launch
 
-Grant **individual Screen Time authorization** using the device owner's authentication. Choose one or more apps; categories and websites are outside this version. Review the schedule before activation because choosing apps during a scheduled window activates the block immediately.
+Tap **Set my rules** to review the daily limit and optional blocks. Tap **Continue** for individual Screen Time authorization using the device owner's authentication. Use **Choose apps & websites** to select individual apps, categories or websites. Review them before tapping **Activate protection**. An active block or usage from earlier today can trigger blocking immediately.
 
 You can edit the initial schedule and allowance before granting permission or selecting an app. Activation still requires authorization. After activation, the shared rule engine enforces the edit restrictions even if a form was left open before a block started.
 
