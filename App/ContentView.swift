@@ -94,7 +94,7 @@ struct ContentView: View {
                             Label("Protection needs access", systemImage: "exclamationmark.shield")
                                 .font(.headline)
                             Text(model.accessIssue ?? "Your saved rules are here. Allow Screen Time access again so iOS can apply them.")
-                                .font(.subheadline).foregroundStyle(.secondary)
+                                .font(.subheadline).foregroundStyle(DaywellText.detail)
                             Button("Continue") { Task { await model.authorize() } }
                                 .buttonStyle(PrimaryButton()).disabled(model.working)
                         }
@@ -169,7 +169,7 @@ struct ContentView: View {
     private func appCard() -> some View {
         Card(padding: 16) {
             Button { sheet = .application } label: {
-                HStack(spacing: 10) {
+                SummaryActionRow(action: "Change") {
                     VStack(alignment: .leading, spacing: 8) {
                         SectionHeading(title: "Your selection")
                         if let selection = model.selection {
@@ -178,9 +178,7 @@ struct ContentView: View {
                             Label("Selected activity unavailable", systemImage: "exclamationmark.triangle")
                         }
                     }
-                    Spacer()
-                    Text("Change").font(.subheadline).foregroundStyle(Brand.action)
-                }.frame(minHeight: 44).contentShape(Rectangle())
+                }
             }
             .multilineTextAlignment(.leading)
             .buttonStyle(.plain)
@@ -225,11 +223,11 @@ struct ContentView: View {
                 SectionHeading(title: "Upcoming changes")
                 if let pending = model.snapshot.pendingLimit {
                     Text("Now: " + (model.snapshot.policy.dailyLimitMinutes.map { "\($0) minutes per day" } ?? "No daily limit"))
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DaywellText.detail)
                     Label(pending.minutes.map { "New limit: \($0) minutes per day" } ?? "Daily limit will be removed",
                           systemImage: "clock.arrow.circlepath")
                     Text("From \(changeLabel(pending.effectiveAfter))")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DaywellText.detail)
                 }
                 if let pending = model.snapshot.pendingWindows {
                     Label("Daily blocks will change", systemImage: "calendar.badge.clock")
@@ -242,20 +240,20 @@ struct ContentView: View {
                         }
                     }
                     Text("From \(changeLabel(pending.effectiveAfter))")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DaywellText.detail)
                 }
                 if let pending = model.snapshot.pendingSelection {
                     Label("Upcoming selection", systemImage: "app.badge")
                     if pending.selection.isEmpty {
                         Text("Your saved selection will be cleared.")
                     } else if let selection = ProtectionEnvironment.selection(from: pending.selection) {
-                        Text(selection.summary).font(.caption).foregroundStyle(.secondary)
+                        Text(selection.summary).font(.caption).foregroundStyle(DaywellText.detail)
                         SelectionRows(selection: selection)
                     } else {
                         Text("Upcoming selection could not be read.")
                     }
                     Text("From \(changeLabel(pending.effectiveAfter))")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DaywellText.detail)
                     Group {
                         if !model.authorized {
                             Text("Daywell can’t block anything while Screen Time access is off.")
@@ -265,7 +263,7 @@ struct ContentView: View {
                             Text("No rules are set, so nothing is blocked.")
                         }
                     }
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(DaywellText.detail)
                 }
                 Button("Cancel all pending changes") { Task { _ = await model.save(.cancelPending) } }
                     .font(.subheadline).disabled(model.working || !model.authorized)
@@ -277,9 +275,9 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 8) {
             SupportButton { sheet = .problem }
             Label("No account required.", systemImage: "heart")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(DaywellText.detail)
             Text("iOS lets you bypass protection by uninstalling Daywell or revoking its Screen Time access in Settings.")
-                .font(.caption2).foregroundStyle(.secondary).lineSpacing(3)
+                .font(.caption2).foregroundStyle(DaywellText.detail).lineSpacing(3)
         }.padding(.top, 4)
     }
 }

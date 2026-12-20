@@ -24,24 +24,27 @@ struct ApplicationEditor: View {
                         Label("Choose apps & websites", systemImage: "app.badge.checkmark")
                     }
                     Text("Expand a category to pick individual apps and websites. Selecting a whole category includes everything in it.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(DaywellText.detail)
                 }
                 Section {
                     if selection.isEmpty {
-                        Text("Nothing selected").foregroundStyle(.secondary)
+                        Text("Nothing selected").foregroundStyle(DaywellText.detail)
                     } else {
                         SelectionRows(selection: selection)
                     }
                 } header: {
                     Text(selection.summary)
                 } footer: {
-                    if let pending = selectionPreview?.pendingSelection {
-                        Text("Additions apply now. Removals take effect \(changeLabel(pending.effectiveAfter)).")
-                    } else if model.hasRules {
-                        Text("Your rules apply to the whole selection. Adding an app doesn’t reset time already used.")
-                    } else {
-                        Text("Nothing will be blocked until you add a rule.")
+                    Group {
+                        if let pending = selectionPreview?.pendingSelection {
+                            Text("Additions apply now. Removals take effect \(changeLabel(pending.effectiveAfter)).")
+                        } else if model.hasRules {
+                            Text("Your rules apply to the whole selection. Adding an app doesn’t reset time already used.")
+                        } else {
+                            Text("Nothing will be blocked until you add a rule.")
+                        }
                     }
+                    .foregroundStyle(DaywellText.detail)
                 }
                 Section("Your rules") {
                     ForEach(model.snapshot.policy.windows) { window in
@@ -51,24 +54,27 @@ struct ApplicationEditor: View {
                         LabeledContent("Shared daily limit", value: "\(minutes) min")
                     }
                     if !model.hasRules {
-                        Text("No rules set").foregroundStyle(.secondary)
+                        Text("No rules set").foregroundStyle(DaywellText.detail)
                     }
                 }
                 if let error = validationError ?? model.error { Section { ErrorMessage(message: error) } }
                 if let removal = try? model.snapshot.preview(.selection(.init())).pendingSelection {
                     Section {
-                        Button("Remove everything", role: .destructive) { confirmRemoval = true }
-                            .disabled(model.working || !model.authorized)
-                            .confirmationDialog("Remove everything from your selection?", isPresented: $confirmRemoval,
-                                                titleVisibility: .visible) {
-                                Button("Schedule removal", role: .destructive) {
-                                    Task { if await model.save(.selection(.init())) { dismiss() } }
-                                }
-                            } message: {
-                                Text("Your selection will be cleared \(changeLabel(removal.effectiveAfter)). Your rules will be kept.")
+                        Button(role: .destructive) { confirmRemoval = true } label: {
+                            Text("Remove everything").foregroundStyle(DaywellText.warning)
+                        }
+                        .disabled(model.working || !model.authorized)
+                        .confirmationDialog("Remove everything from your selection?", isPresented: $confirmRemoval,
+                                            titleVisibility: .visible) {
+                            Button("Schedule removal", role: .destructive) {
+                                Task { if await model.save(.selection(.init())) { dismiss() } }
                             }
+                        } message: {
+                            Text("Your selection will be cleared \(changeLabel(removal.effectiveAfter)). Your rules will be kept.")
+                        }
                     } footer: {
                         Text("Removals wait until the daily reset and the end of any block that spans it.")
+                            .foregroundStyle(DaywellText.detail)
                     }
                 }
             }
@@ -121,7 +127,7 @@ struct ScheduleEditor: View {
                     } else if model.hasSelection, preview != nil {
                         Label("Changes apply when you save.", systemImage: "bolt")
                     } else if !model.hasSelection {
-                        Text("Nothing is blocked until you activate protection.").foregroundStyle(.secondary)
+                        Text("Nothing is blocked until you activate protection.").foregroundStyle(DaywellText.detail)
                     }
                 }.font(.subheadline)
                 ForEach($windows) { $window in
@@ -130,13 +136,15 @@ struct ScheduleEditor: View {
                         DatePicker("Until", selection: dateBinding($window.endMinute), displayedComponents: .hourAndMinute)
                         if window.durationMinutes < BlockingPolicy.minimumWindowMinutes {
                             Label("Each block must last at least 15 minutes.", systemImage: "exclamationmark.circle")
-                                .font(.subheadline).foregroundStyle(.red)
+                                .font(.subheadline).foregroundStyle(DaywellText.warning)
                         } else if window.endMinute < window.startMinute {
-                            Text("Ends the next day").font(.caption).foregroundStyle(.secondary)
+                            Text("Ends the next day").font(.caption).foregroundStyle(DaywellText.detail)
                         }
-                        Button("Remove window", role: .destructive) {
+                        Button(role: .destructive) {
                             let id = window.id
                             windows.removeAll { $0.id == id }
+                        } label: {
+                            Text("Remove window").foregroundStyle(DaywellText.warning)
                         }
                     }
                     .environment(\.timeZone, Self.clock.timeZone)
@@ -152,10 +160,13 @@ struct ScheduleEditor: View {
                     .accessibilityIdentifier("add-window")
                 } footer: {
                     Text("Up to seven blocks per day. Each must last at least 15 minutes.")
+                        .foregroundStyle(DaywellText.detail)
                 }
                 if windows.count > 1 {
                     Section {
-                        Button("Remove all blocks", role: .destructive) { windows = [] }
+                        Button(role: .destructive) { windows = [] } label: {
+                            Text("Remove all blocks").foregroundStyle(DaywellText.warning)
+                        }
                     }
                 }
                 if let error = model.error { Section { ErrorMessage(message: error) } }
@@ -223,7 +234,7 @@ struct LimitEditor: View {
                     }
                     if value == nil && loaded {
                         Label(RuleError.invalidLimit.localizedDescription, systemImage: "exclamationmark.circle")
-                            .font(.subheadline).foregroundStyle(.red).accessibilityIdentifier("invalid-limit")
+                            .font(.subheadline).foregroundStyle(DaywellText.warning).accessibilityIdentifier("invalid-limit")
                     }
                     HStack(spacing: 10) {
                         ForEach([15, 30, 60], id: \.self) { amount in
@@ -243,6 +254,7 @@ struct LimitEditor: View {
                     }
                 } footer: {
                     Text("All your selected apps and websites share this time. Once it’s used, they’re blocked until the next reset.")
+                        .foregroundStyle(DaywellText.detail)
                 }
                 Section {
                     if let value, let preview = try? model.snapshot.preview(.limit(value)) {
@@ -269,20 +281,25 @@ struct LimitEditor: View {
                     }
                 } else if model.snapshot.policy.dailyLimitMinutes != nil {
                     Section {
-                        Button("Remove daily limit", role: .destructive) {
+                        Button(role: .destructive) {
                             Task { if await model.save(.limit(nil)) { dismiss() } }
-                        }.disabled(model.working).accessibilityIdentifier("remove-limit")
+                        } label: {
+                            Text("Remove daily limit").foregroundStyle(DaywellText.warning)
+                        }
+                        .disabled(model.working).accessibilityIdentifier("remove-limit")
                     } footer: {
                         if let pending = try? model.snapshot.preview(.limit(nil)).pendingLimit {
                             Text("Removal takes effect \(changeLabel(pending.effectiveAfter)).")
+                                .foregroundStyle(DaywellText.detail)
                         } else {
                             Text("You can use daily blocks on their own.")
+                                .foregroundStyle(DaywellText.detail)
                         }
                     }
                 }
                 if let error = model.error { Section { ErrorMessage(message: error) } }
             }
-            .navigationTitle("Shared daily limit").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Daily limit").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

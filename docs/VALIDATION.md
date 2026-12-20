@@ -1,5 +1,7 @@
 # Validation results
 
+The [post-submission accessibility review](ACCESSIBILITY.md) compares build 12 with the follow-up, including the pending-removal wording, remaining audit findings and screenshots at the largest text size.
+
 ## Daywell 1.1.4 (12) · December 20, 2026
 
 The [release record](../publishing/release-1.1.4.md) links the signing audit, submitted fields, screenshots and review receipt. Tests ran with Xcode 27.3 (27C47), XcodeGen 2.45.4 and iOS 27.3 simulators. The app deployment target remains iOS 17.4.

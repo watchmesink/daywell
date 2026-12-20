@@ -153,9 +153,35 @@ struct SupportButton: View {
 
 struct SectionHeading: View {
     let title: String
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
-        Text(title.uppercased()).font(.system(.caption, design: .rounded, weight: .bold))
-            .tracking(1.5).foregroundStyle(.secondary)
+        Text(typeSize.isAccessibilitySize ? title : title.uppercased())
+            .font(.system(.caption, design: .rounded, weight: .bold))
+            .tracking(typeSize.isAccessibilitySize ? 0 : 1.5)
+            .foregroundStyle(DaywellText.detail)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Keep the action from squeezing a time or a selection into fragments.
+struct SummaryActionRow<Content: View>: View {
+    let action: String
+    @ViewBuilder var content: Content
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        layout {
+            content.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            if !stacked { Spacer(minLength: 0) }
+            Text(action).font(.subheadline).foregroundStyle(Brand.action)
+        }
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 
@@ -163,7 +189,7 @@ struct ErrorMessage: View {
     let message: String
     var body: some View {
         Label(message, systemImage: "exclamationmark.circle.fill")
-            .font(.subheadline).foregroundStyle(.red)
+            .font(.subheadline).foregroundStyle(DaywellText.warning)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16).background(Color.red.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
             .accessibilityIdentifier("protection-error")

@@ -1,20 +1,23 @@
 import XCTest
 
 @MainActor
-final class SetupTests: XCTestCase {
-    private var app: XCUIApplication!
+class DaywellUITestCase: XCTestCase {
+    var app: XCUIApplication!
 
-    private func launch(_ scenario: String? = nil, largeText: Bool = false) {
+    func launch(_ scenario: String? = nil, largeText: Bool = false, maximumText: Bool = false) {
         continueAfterFailure = false
         app = XCUIApplication(bundleIdentifier: scenario == nil ? installedBundleID : "dev.glebmelnikov.daywell.storepreview")
         var arguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         if let scenario { arguments += ["--screen", scenario] }
-        if largeText { arguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        if maximumText || largeText {
+            let size = maximumText ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryAccessibilityXL"
+            arguments += ["-UIPreferredContentSizeCategoryName", size]
+        }
         app.launchArguments = arguments
         app.launch()
     }
 
-    private func capture(_ name: String) {
+    func capture(_ name: String) {
         // The app-only snapshot clips rotated simulator windows to portrait.
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name
@@ -22,7 +25,7 @@ final class SetupTests: XCTestCase {
         add(shot)
     }
 
-    private func reveal(_ element: XCUIElement, up: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
+    func reveal(_ element: XCUIElement, up: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
         for _ in 0..<7 {
             if element.isHittable { return }
             if up { app.swipeUp() } else { app.swipeDown() }
@@ -30,27 +33,29 @@ final class SetupTests: XCTestCase {
         XCTAssertTrue(element.isHittable, "Could not reach \(element)", file: file, line: line)
     }
 
-    private func tap(_ key: String, up: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
+    func tap(_ key: String, up: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[key].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "Missing \(key)", file: file, line: line)
         reveal(button, up: up, file: file, line: line)
         button.tap()
     }
 
-    private func text(_ part: String) -> XCUIElement {
+    func text(_ part: String) -> XCUIElement {
         app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", part)).firstMatch
     }
 
-    private func assertText(_ part: String, file: StaticString = #filePath, line: UInt = #line) {
+    func assertText(_ part: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(text(part).waitForExistence(timeout: 8), "Missing copy: \(part)", file: file, line: line)
     }
 
-    private func chooseTargets() {
+    func chooseTargets() {
         tap("setup-picker")
         tap("Use sample categories")
         assertText("Review your choices")
     }
+}
 
+final class SetupTests: DaywellUITestCase {
     // Runs against the actual signed app, including App Group persistence.
     func testRealAppDraftSurvivesRelaunchAndCancellation() {
         launch()
@@ -134,9 +139,18 @@ final class SetupTests: XCTestCase {
     func testRealAppAccessibleSetupAndBack() {
         launch(largeText: true)
         assertText("Just one more reel")
+        assertText("Step 1 of 3")
+        for (name, time) in [("Instagram", "20 min used"), ("Either app", "10 min left")] {
+            let pair = NSPredicate(format: "label CONTAINS[c] %@ AND label CONTAINS[c] %@", name, time)
+            XCTAssertTrue(app.descendants(matching: .any).matching(pair).firstMatch.exists,
+                          "The accessibility tree must associate \(name) with \(time)")
+        }
+        assertText("Switch to TikTok")
         capture("05-large-type")
         tap("setup-start")
         assertText("Why Screen Time")
+        XCTAssertEqual(app.buttons["edit-limit"].label, "Edit daily limit")
+        XCTAssertEqual(app.buttons["edit-limit"].value as? String, "30 minutes per day")
         reveal(app.buttons["setup-continue"])
         capture("06-large-type-permission")
         tap("setup-back", up: false)

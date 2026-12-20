@@ -6,6 +6,7 @@ import SwiftUI
 /// after the user has reviewed the selection returned by Apple's picker.
 struct SetupView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var sheet: EditorSheet?
     @State private var step: Step = .example
     @State private var started = false
@@ -36,7 +37,7 @@ struct SetupView: View {
                     }
                     #if targetEnvironment(simulator)
                     Label("Simulator preview · Blocking requires an iPhone.", systemImage: "iphone")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(DaywellText.detail)
                     #endif
                     SupportButton { sheet = .problem }
                 }
@@ -90,7 +91,7 @@ struct SetupView: View {
                 }
             }.accessibilityHidden(true)
             Text("Step \(step.rawValue) of 3")
-                .font(.system(.caption, design: .rounded, weight: .semibold)).foregroundStyle(.secondary)
+                .font(.system(.caption, design: .rounded, weight: .semibold)).foregroundStyle(DaywellText.detail)
         }
     }
 
@@ -133,7 +134,7 @@ struct SetupView: View {
                 }
                 Divider()
                 Text("Switch to TikTok and the clock keeps running. At 30 minutes, Daywell blocks both apps until the daily reset.")
-                    .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .font(.subheadline).foregroundStyle(DaywellText.detail).fixedSize(horizontal: false, vertical: true)
             }
         }
         Button("Set my rules") { move(to: .rules) }
@@ -143,10 +144,16 @@ struct SetupView: View {
     private func exampleRow(_ app: String, _ detail: String, _ color: Color) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Circle().fill(color).frame(width: 9, height: 9).accessibilityHidden(true)
-            ViewThatFits(in: .horizontal) {
-                HStack { Text(app); Spacer(); Text(detail).fontWeight(.semibold) }.fixedSize(horizontal: false, vertical: true)
-                VStack(alignment: .leading) { Text(app); Text(detail).fontWeight(.semibold) }
+            let stacked = typeSize.isAccessibilitySize
+            let layout = stacked
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 8))
+            layout {
+                Text(app)
+                if !stacked { Spacer(minLength: 0) }
+                Text(detail).fontWeight(.semibold)
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .font(.subheadline).monospacedDigit()
         .accessibilityElement(children: .combine)
@@ -164,7 +171,7 @@ struct SetupView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Why Screen Time?", systemImage: "hand.raised").font(.headline)
                 Text("Continue opens Apple’s Screen Time request so you can pick apps and Daywell can apply your rules. Your choices stay on this iPhone. Nothing is blocked until you confirm.")
-                    .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .font(.subheadline).foregroundStyle(DaywellText.detail).fixedSize(horizontal: false, vertical: true)
             }
             if let issue = model.accessIssue { ErrorMessage(message: issue) }
         }
@@ -189,7 +196,7 @@ struct SetupView: View {
                 Text("Try the app you open without thinking. In Apple’s picker, expand a category and select Instagram, TikTok or Threads.")
                     .lineSpacing(3)
                 Text("Picking a whole category includes everything in it. You can also choose websites.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(DaywellText.detail)
             }
         }
         if selection.isEmpty {
@@ -199,11 +206,9 @@ struct SetupView: View {
             Card {
                 VStack(alignment: .leading, spacing: 8) {
                     Button { showPicker = true } label: {
-                        HStack {
+                        SummaryActionRow(action: "Change") {
                             Text(selection.summary).font(.headline)
-                            Spacer()
-                            Text("Change").foregroundStyle(Brand.action)
-                        }.frame(minHeight: 44).contentShape(Rectangle())
+                        }
                     }
                     .accessibilityIdentifier("setup-picker")
                     SelectionRows(selection: selection)

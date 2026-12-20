@@ -75,28 +75,35 @@ private struct TodayReport: DeviceActivityReportScene {
 private struct TodayUsageView: View {
     let summary: UsageStatistics
     let scope: UsageScope
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var summaryLayout: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+            : AnyLayout(HStackLayout(spacing: 5))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: scope == .selected ? 5 : 3) {
             if scope == .selected {
                 Text("Selected activity today")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DaywellText.detail)
                 Text(summary.todayLabel)
                     .font(.system(.title, design: .rounded, weight: .semibold))
                     .monospacedDigit()
                 if summary.todayDuration == nil {
                     Text("Waiting for Screen Time")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(DaywellText.detail)
                 }
             } else {
-                HStack(spacing: 5) {
-                    Text("Total iPhone screen time")
+                summaryLayout {
+                    Text("Total iPhone screen time").fixedSize(horizontal: false, vertical: true)
                     Text(summary.todayLabel).fontWeight(.semibold).monospacedDigit()
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DaywellText.detail)
                 comparison
                     .font(.caption)
             }
@@ -110,18 +117,18 @@ private struct TodayUsageView: View {
     private var comparison: some View {
         if let change = summary.percentageChange {
             let roundedChange = change.rounded()
-            HStack(spacing: 4) {
+            summaryLayout {
                 Text(percentage(roundedChange))
                     .fontWeight(.semibold)
                     .monospacedDigit()
-                    .foregroundStyle(roundedChange < 0 ? Color.green : roundedChange > 0 ? Color.red : Color.secondary)
-                Text("vs 7-day avg").foregroundStyle(.secondary)
+                    .foregroundStyle(roundedChange < 0 ? DaywellText.decrease : roundedChange > 0 ? DaywellText.warning : DaywellText.detail)
+                Text("vs 7-day avg").foregroundStyle(DaywellText.detail)
             }
             .accessibilityElement(children: .combine)
         } else {
             Text(summary.todayDuration == nil ? "Waiting for Screen Time" :
                     summary.previousSevenDaysAverage == 0 ? "No usage in the previous 7 days" : "7-day comparison unavailable")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(DaywellText.detail)
         }
     }
 

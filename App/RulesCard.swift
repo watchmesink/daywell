@@ -3,6 +3,7 @@ import SwiftUI
 
 struct RulesCard: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var sheet: EditorSheet?
     var reviewing = false
 
@@ -27,7 +28,7 @@ struct RulesCard: View {
                         Text(model.hasSelection
                              ? "Time adds up across your selection. Increasing or removing the limit waits until the next reset."
                              : "One limit for everything you pick. You can change or remove it before you start.")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(DaywellText.detail)
                     }
                 } else {
                     addButton(.limit, title: "Add a daily limit")
@@ -40,9 +41,17 @@ struct RulesCard: View {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionHeading(title: "Daily blocks")
                             ForEach(policy.windows) { window in
-                                Label("\(timeLabel(window.startMinute)) – \(timeLabel(window.endMinute))",
-                                      systemImage: window.startMinute < 720 ? "sun.max" : "moon")
-                                    .font(.system(.body, design: .rounded, weight: .semibold)).monospacedDigit()
+                                let start = timeLabel(window.startMinute)
+                                let end = timeLabel(window.endMinute)
+                                Group {
+                                    if typeSize.isAccessibilitySize {
+                                        Text("\(start)\nto \(end)")
+                                    } else {
+                                        Label("\(start) – \(end)",
+                                              systemImage: window.startMinute < 720 ? "sun.max" : "moon")
+                                    }
+                                }
+                                .font(.system(.body, design: .rounded, weight: .semibold)).monospacedDigit()
                             }
                         }
                     }
@@ -53,7 +62,7 @@ struct RulesCard: View {
                 }
                 if !model.hasRules && !reviewing {
                     Text("No rules yet. You can save a selection without blocking anything.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(DaywellText.detail)
                 }
             }
             .disabled((model.hasSelection && !model.authorized) || model.working)
@@ -63,12 +72,7 @@ struct RulesCard: View {
     private func editButton<Content: View>(_ editor: EditorSheet, label: String,
                                            @ViewBuilder content: () -> Content) -> some View {
         Button { sheet = editor } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                content().multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                Text("Edit").font(.subheadline).foregroundStyle(Brand.action)
-            }
-            .frame(minHeight: 44).contentShape(Rectangle())
+            SummaryActionRow(action: "Edit") { content() }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
