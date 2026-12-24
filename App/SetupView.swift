@@ -141,7 +141,7 @@ struct SetupView: View {
                     exampleRow("Time left", "10 min", Brand.action)
                 }
                 Divider()
-                Text("If you picked TikTok and Threads too, those 10 minutes are shared. When they’re up, Daywell blocks your selection until the daily reset.")
+                Text("If you picked TikTok and Threads too, you have 10 minutes left across all three. Then iOS blocks them until the daily reset.")
                     .font(.subheadline).foregroundStyle(DaywellText.detail).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -170,7 +170,7 @@ struct SetupView: View {
     @ViewBuilder private var rules: some View {
         VStack(alignment: .leading, spacing: 10) {
             title("When do you want to stop?")
-            Text("Set a daily limit, block apps on a schedule, or use both. You’ll choose the apps next.")
+            Text("Set a limit, schedule a block, or use both. Your rules repeat daily. You’ll pick the apps next.")
                 .lineSpacing(3)
         }
         RulesCard(sheet: $sheet)
@@ -178,7 +178,7 @@ struct SetupView: View {
         if !model.authorized {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Why Screen Time?", systemImage: "hand.raised").font(.headline)
-                Text("Continue opens Apple’s Screen Time request so you can pick apps and Daywell can apply your rules. Your choices stay on this iPhone. Nothing is blocked until you confirm.")
+                Text("Continue opens Apple’s Screen Time request. iOS needs your permission to block the apps you choose. Your choices stay on this iPhone. Nothing is blocked until you confirm.")
                     .font(.subheadline).foregroundStyle(DaywellText.detail).fixedSize(horizontal: false, vertical: true)
             }
             if let issue = model.accessIssue { ErrorMessage(message: issue) }

@@ -113,7 +113,7 @@ struct DaywellLoadingView: View {
             VStack(spacing: 0) {
                 OceanSunsetBackdrop(animated: false)
                 VStack(spacing: 24) {
-                    Text("Daywell").font(.system(size: 28, weight: .semibold))
+                    Text("App Blocker").font(.system(size: 28, weight: .semibold))
                     ProgressView().tint(Color(uiColor: .label)).accessibilityLabel("Loading your routine")
                 }
                 .padding(.top, -24)

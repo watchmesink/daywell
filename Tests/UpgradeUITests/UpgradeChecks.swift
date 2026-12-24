@@ -45,7 +45,26 @@ final class UpgradeChecks: XCTestCase {
         app.terminate()
     }
 
-    func testReadDraftIn114() {
+    func testSaveDraftIn114() {
+        let app = launch()
+        tap("setup-start", in: app)
+        tap("edit-limit", in: app)
+        let field = app.textFields["limit-minutes"]
+        XCTAssertTrue(field.waitForExistence(timeout: 8))
+        XCTAssertEqual(field.value as? String, "30")
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.99, dy: 0.5)).tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 2) + "17")
+        tap("Save", in: app)
+        tap("add-schedule", in: app)
+        tap("Save", in: app)
+        XCTAssertTrue(app.buttons["edit-schedule"].waitForExistence(timeout: 8))
+        XCTAssertEqual(app.buttons["edit-limit"].value as? String, "17 minutes per day")
+        XCTAssertEqual(app.buttons["edit-schedule"].value as? String, "22:00 to 07:00")
+        capture("Before rename")
+        app.terminate()
+    }
+
+    func testReadDraftAfterUpgrade() {
         let app = launch()
         for pass in 1...2 {
             if pass == 2 { app.launch() }
@@ -53,14 +72,14 @@ final class UpgradeChecks: XCTestCase {
             let limit = app.buttons["edit-limit"]
             XCTAssertTrue(limit.waitForExistence(timeout: 8))
             XCTAssertEqual(limit.value as? String, "17 minutes per day")
-            XCTAssertEqual(app.buttons["edit-schedule"].value as? String, "12:00 to 13:00")
+            XCTAssertEqual(app.buttons["edit-schedule"].value as? String, expectedSchedule)
             capture("After upgrade, launch \(pass)")
             app.terminate()
         }
     }
 
     // The sample selection contains placeholders, never Apple's real tokens.
-    func testExistingSelectionWithoutAccessIn114() {
+    func testExistingSelectionWithoutAccess() {
         let app = launch()
         let warning = app.staticTexts["Protection needs access"]
         XCTAssertTrue(warning.waitForExistence(timeout: 8))
@@ -78,7 +97,7 @@ final class UpgradeChecks: XCTestCase {
         app.swipeUp()
         for message in ["New limit: 38 minutes per day", "Scheduled blocks will be removed.",
                         "Your saved selection will be cleared.",
-                        "Daywell can’t block anything while Screen Time access is off."] {
+                        "Nothing is blocked while Screen Time access is off."] {
             XCTAssertTrue(app.staticTexts[message].exists, message)
         }
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'remain protected'")).firstMatch.exists)

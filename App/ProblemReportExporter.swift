@@ -4,6 +4,8 @@ import Foundation
 import UIKit
 
 enum ProblemReportExporter {
+    private static let exportPrefix = "App-Blocker-problem-"
+
     @MainActor
     static func environment() -> [String: String] {
         var system = utsname()
@@ -64,7 +66,7 @@ enum ProblemReportExporter {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyyMMdd-HHmmss"
-        let name = "Daywell-problem-\(formatter.string(from: now))-\(UUID().uuidString.prefix(8)).json"
+        let name = "\(exportPrefix)\(formatter.string(from: now))-\(UUID().uuidString.prefix(8)).json"
         let url = directory.appendingPathComponent(name)
         try report.encoded().write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         // Keep the attachment available after the share sheet closes; some share
@@ -75,7 +77,11 @@ enum ProblemReportExporter {
     private static func removeOldExports(in directory: URL, at now: Date) {
         let files = (try? FileManager.default.contentsOfDirectory(at: directory,
             includingPropertiesForKeys: [.contentModificationDateKey], options: [.skipsHiddenFiles])) ?? []
-        let exports = files.filter { $0.lastPathComponent.hasPrefix("Daywell-problem-") && $0.pathExtension == "json" }
+        // Keep pruning attachments created before the display name changed.
+        let exports = files.filter { file in
+            file.pathExtension == "json" && (file.lastPathComponent.hasPrefix(exportPrefix)
+                || file.lastPathComponent.hasPrefix("Daywell-problem-"))
+        }
             .map { ($0, (try? $0.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast) }
             .sorted { $0.1 > $1.1 }
         for (index, item) in exports.enumerated() where index >= 9 || now.timeIntervalSince(item.1) > 86_400 {

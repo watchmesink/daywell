@@ -122,7 +122,7 @@ public enum RuleError: LocalizedError, Equatable {
         case .invalidLimit: return "Enter a daily limit from 1 to 1,440 minutes."
         case .tooManyWindows: return "You can use up to seven daily windows. This leaves room for iOS to update monitors safely."
         case .busy: return "Protection is being updated. Please try again in a moment."
-        case .unsupportedSchema: return "This saved configuration needs a newer version of Daywell. Existing restrictions have been retained."
+        case .unsupportedSchema: return "Update the app to open these saved rules. Your existing restrictions are unchanged."
         }
     }
 }

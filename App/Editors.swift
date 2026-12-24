@@ -253,7 +253,7 @@ struct LimitEditor: View {
                         }
                     }
                 } footer: {
-                    Text("If you pick several apps or websites, they share this time. When it runs out, Daywell blocks your selection until the next reset.")
+                    Text("If you pick several apps or websites, they share this time. When it runs out, iOS blocks everything you picked until the next reset.")
                         .foregroundStyle(DaywellText.detail)
                 }
                 Section {

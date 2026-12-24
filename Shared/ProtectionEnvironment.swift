@@ -27,7 +27,7 @@ enum ProtectionEnvironment {
     static var diagnosticSource: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "unknown"
-        return "\(Bundle.main.bundleIdentifier ?? "Daywell") \(version) (\(build))"
+        return "\(Bundle.main.bundleIdentifier ?? "App Blocker") \(version) (\(build))"
     }
 
     static func record(_ name: String, details: [String: String] = [:], snapshot: ProtectionSnapshot? = nil) {

@@ -44,7 +44,7 @@ final class AppModel: ObservableObject {
         if authorized != approved { authorized = approved }
         if approved, accessIssue != nil { accessIssue = nil }
         if status == .denied, accessIssue == nil {
-            accessIssue = "Screen Time access is off. Check Daywell under Settings → Screen Time → Apps with Screen Time Access, then return here."
+            accessIssue = "Screen Time access is off. Check App Blocker under Settings → Screen Time → Apps with Screen Time Access, then return here."
         }
     }
 

@@ -22,7 +22,7 @@ struct ContentView: View {
                         inset {
                             VStack(alignment: .leading, spacing: 18) {
                                 Text("Your rules couldn’t load").font(.title.bold())
-                                Text("Daywell has left your saved protection alone. Try again before changing your rules.")
+                                Text("Your saved rules are unchanged. Try again before editing them.")
                                 if let error = model.syncError { ErrorMessage(message: error) }
                                 Button("Try again") { Task { await model.refresh() } }.buttonStyle(PrimaryButton())
                                 SupportButton { sheet = .problem }
@@ -258,7 +258,7 @@ struct ContentView: View {
                         .font(.caption).foregroundStyle(DaywellText.detail)
                     Group {
                         if !model.authorized {
-                            Text("Daywell can’t block anything while Screen Time access is off.")
+                            Text("Nothing is blocked while Screen Time access is off.")
                         } else if model.hasRules {
                             Text("Your rules still apply to the items you’re removing until then.")
                         } else {
@@ -278,7 +278,7 @@ struct ContentView: View {
             SupportButton { sheet = .problem }
             Label("No account required.", systemImage: "heart")
                 .font(.caption).foregroundStyle(DaywellText.detail)
-            Text("iOS lets you bypass protection by uninstalling Daywell or revoking its Screen Time access in Settings.")
+            Text("You can turn off blocking by removing App Blocker’s Screen Time access in Settings or uninstalling the app.")
                 .font(.caption2).foregroundStyle(DaywellText.detail).lineSpacing(3)
         }.padding(.top, 4)
     }

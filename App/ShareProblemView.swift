@@ -35,7 +35,7 @@ struct ShareProblemView: View {
                 } header: {
                     Text("Selected activity shown (optional)")
                 } footer: {
-                    Text("Enter the value shown on Daywell's dashboard. Apple keeps exact usage measurements private, so they aren't attached automatically.")
+                    Text("Enter the value shown on the dashboard. Exact usage measurements aren’t attached automatically.")
                 }
 
                 Section("Device timing included") {
@@ -51,7 +51,7 @@ struct ShareProblemView: View {
                 Section {
                     Text("The report includes recent blocking events, your rules, and app and iOS versions. The automatic logs exclude app and website names and browsing history. Anything you write above is included.")
                         .font(.footnote).foregroundStyle(.secondary)
-                    Text("Only recent events recorded by Daywell are included. You choose where to send the report in the next step.")
+                    Text("You choose where to send the report in the next step. Nothing is sent automatically.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Button {
                         Task { await prepareReport() }
