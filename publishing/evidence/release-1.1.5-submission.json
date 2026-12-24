@@ -1,0 +1,224 @@
+{
+  "appId": "6820666833",
+  "platform": "iOS",
+  "version": "1.1.5",
+  "build": "13",
+  "implementation": "c1c68b2acb81add82b2944d1895dba0f511a832c",
+  "sourceBase": "d5f0ab209d33705766be6973401c5e51fe293d95",
+  "buildTools": {
+    "xcode": "27.3 (27C47)",
+    "xcodegen": "2.45.4"
+  },
+  "locale": "en-US",
+  "homeScreenName": "App Blocker",
+  "title": "Stop Scrolling: App Blocker",
+  "subtitle": "Screen Time Limits & Schedules",
+  "metadata": {
+    "name": {
+      "characters": 27,
+      "utf8Bytes": 27,
+      "sha256": "0c283296137adf16fbb3d52ef57789f78899001e90364ad53a8712fcf8cb0d5a"
+    },
+    "subtitle": {
+      "characters": 30,
+      "utf8Bytes": 30,
+      "sha256": "cea37b40b264e0212fa7c2fdcb582f77e94e2d97e650938ef4609c8f41d3e9a0"
+    },
+    "promotionalText": {
+      "characters": 158,
+      "utf8Bytes": 160,
+      "sha256": "44a593d8e47437ceea53d25a49e3e2ec9794e89499600075ef4e54e025ab875b"
+    },
+    "keywords": {
+      "characters": 99,
+      "utf8Bytes": 99,
+      "sha256": "d30d66a2fb0315c2b2bc149e8fbbe1d8203b94f43a2c1e2c238f5de5f4cc1b9a"
+    },
+    "description": {
+      "characters": 1999,
+      "utf8Bytes": 2015,
+      "sha256": "5ccd9d6139e467cc44b2ba813276436aef3420f7737117a4d17c1fd6f8df2a71"
+    },
+    "whatsNew": {
+      "characters": 372,
+      "utf8Bytes": 374,
+      "sha256": "ec7f65bdb66f4ab0a0d16f2e0faeef1da7b8caff228daedabab870cae7fb36ae"
+    },
+    "notes": {
+      "characters": 2122,
+      "utf8Bytes": 2130,
+      "sha256": "9637d496a4e5f621fef19cb11dc0632d0a02c6e3c8ef00520f0bc366a371889e"
+    }
+  },
+  "copyright": "2026 App Blocker contributors",
+  "supportURL": "https://daywell-support.melnikovglebdm.chatgpt.site/support",
+  "metadataVerifiedAfterReload": true,
+  "media": [
+    {
+      "display": "medium",
+      "width": 1206,
+      "height": 2622,
+      "orderedScreenshots": [
+        {
+          "file": "screenshots/6.3-inch/01-bedtime.png",
+          "appleFilename": "115-01-bedtime.png",
+          "sha256": "97b09da29c3f3919088eaf5f7399d4277b9697198796ff90da1fffab36157666"
+        },
+        {
+          "file": "screenshots/6.3-inch/02-shared-limit.png",
+          "appleFilename": "115-02-shared-limit.png",
+          "sha256": "47446f43df759150b7cb44e6929e9427336245f4a558287efebe9e6af70d1564"
+        },
+        {
+          "file": "screenshots/6.3-inch/03-what-to-block.png",
+          "appleFilename": "115-03-what-to-block.png",
+          "sha256": "6d9592efa2322fa4b46c18d7ccbcc4ccedfc5a5d4f1bd5d9d7630ca72a0556dc"
+        },
+        {
+          "file": "screenshots/6.3-inch/04-screen-time.png",
+          "appleFilename": "115-04-screen-time.png",
+          "sha256": "79e0619cae0880d46644b0cc6840d97fb75b51e50328b79ea152b431bc385d32"
+        },
+        {
+          "file": "screenshots/6.3-inch/05-privacy.png",
+          "appleFilename": "115-05-privacy.png",
+          "sha256": "212fda8d07aef1c226aad563028b10ec8fd411e20a05ef98c581096f8e80f6f1"
+        }
+      ]
+    },
+    {
+      "display": "large",
+      "width": 1320,
+      "height": 2868,
+      "orderedScreenshots": [
+        {
+          "file": "screenshots/6.9-inch/01-bedtime.png",
+          "appleFilename": "115-01-bedtime.png",
+          "sha256": "759213f6a50981492bf49cb64a41327df0dcdd441a4051baae2f6a281f7edbc9"
+        },
+        {
+          "file": "screenshots/6.9-inch/02-shared-limit.png",
+          "appleFilename": "115-02-shared-limit.png",
+          "sha256": "b112d690daa1fe9544ae1474f909a5a32a1ee09328d5d3b5117614f1334c63b4"
+        },
+        {
+          "file": "screenshots/6.9-inch/03-what-to-block.png",
+          "appleFilename": "115-03-what-to-block.png",
+          "sha256": "75977bdbf40c4d7532a2950e5385e8e6ab08c857189d14953bdc86729c7037c0"
+        },
+        {
+          "file": "screenshots/6.9-inch/04-screen-time.png",
+          "appleFilename": "115-04-screen-time.png",
+          "sha256": "f2f15890a37fb122c7f8930e3896d0d4528e6d0999933c4a0292a1ff243fb1fc"
+        },
+        {
+          "file": "screenshots/6.9-inch/05-privacy.png",
+          "appleFilename": "115-05-privacy.png",
+          "sha256": "ae41c0187fb1329c2acc287e5156c1ffa86e294adf9ed51e669957600bab7b19"
+        }
+      ]
+    }
+  ],
+  "screenshotOrderVerifiedAfterReload": true,
+  "upload": {
+    "method": "Xcode automatic distribution from the same signed archive as the local IPA audit",
+    "completedUTC": "2026-12-24T11:25:26Z",
+    "status": "Upload succeeded",
+    "buildAvailableInAppStoreConnect": true,
+    "localExportAudit": "release-1.1.5-build13-audit.json"
+  },
+  "submission": {
+    "url": "https://appstoreconnect.apple.com/apps/6820666833/distribution/reviewsubmissions/details/42adf970-6b33-4142-97bb-ca0547dae68e",
+    "submittedUTC": "2026-12-24T13:55Z",
+    "timePrecision": "minute",
+    "items": 1,
+    "stateAtSubmission": "Waiting for Review",
+    "automaticReleaseAfterApproval": true,
+    "phasedRelease": false,
+    "keepRating": true,
+    "signInRequired": false
+  },
+  "validation": {
+    "countsFormat": [
+      "tests",
+      "failedAssertions"
+    ],
+    "counts": {
+      "coreDebug": [
+        108,
+        0
+      ],
+      "coreRelease": [
+        108,
+        0
+      ],
+      "uiSE": [
+        15,
+        0
+      ],
+      "ui17Pro": [
+        15,
+        0
+      ]
+    },
+    "scheduleCases": 10000,
+    "seed": 114,
+    "timeZones": 443,
+    "localDayBoundaries": 3544,
+    "protectionRecoveryCases": 5,
+    "uiReleaseApp": [
+      "testRealAppAccessibleSetupAndBack",
+      "testRealAppAddRemoveWindowAndPreserveDraft",
+      "testRealAppDraftSurvivesRelaunchAndCancellation",
+      "testRealAppLandscapePreservesRuleStep",
+      "testRealAppManualMinuteRangeAndKeyboard",
+      "testRealAppOptionalProblemReport"
+    ],
+    "uiSimulatorFixtures": [
+      "testCustomLimitForOneOrSeveralApps",
+      "testDenialRetryAndDraftWithoutRules",
+      "testExampleToActivationAndEdit",
+      "testExhaustionAndScheduleBothExplained",
+      "testFailedActivationKeepsChoicesAndShowsError",
+      "testLargeTypeReviewWithBackAndNoAccidentalActivation",
+      "testPendingSelectionWithNoRulesMakesNoProtectionClaim",
+      "testRevokedAccessDoesNotShowAvailableOrBlockSummary",
+      "testScheduleOnlyBeforeActivation"
+    ],
+    "realDeviceAuthorizationAndCallbacksTested": false,
+    "upgrades": [
+      {
+        "simulator": "iPhone 16, iOS 27.3",
+        "from": "1.1.4 (12)",
+        "to": "1.1.5 (13)",
+        "passed": [
+          "testExistingSelectionWithoutAccess",
+          "testReadDraftAfterUpgrade",
+          "testSaveDraftIn114"
+        ],
+        "dailyLimitMinutes": 17,
+        "schedule": "22:00–07:00",
+        "draftCreatedThroughUI": true,
+        "draftBytesUnchangedAfterInstallAndTwoLaunches": true,
+        "pendingChangesSource": "1.1.3 synthetic settings with placeholder selection bytes",
+        "pendingChangesBytesUnchanged": true
+      },
+      {
+        "simulator": "iPhone 16, iOS 27.3",
+        "from": "1.1.3 (11)",
+        "to": "1.1.5 (13)",
+        "passed": [
+          "testExistingSelectionWithoutAccess",
+          "testReadDraftAfterUpgrade",
+          "testSaveDraftIn113"
+        ],
+        "dailyLimitMinutes": 17,
+        "schedule": "12:00–13:00",
+        "draftCreatedThroughUI": true,
+        "draftBytesUnchangedAfterInstallAndTwoLaunches": true,
+        "pendingChangesSource": "1.1.3 synthetic settings with placeholder selection bytes",
+        "pendingChangesBytesUnchanged": true
+      }
+    ]
+  }
+}

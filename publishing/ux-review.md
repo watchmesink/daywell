@@ -1,6 +1,6 @@
 # Daywell usability review
 
-This walkthrough of 1.1.3 predates implementation. The recommendations below reflect the interface and store previews without session analytics or a user study. See the [1.1.4 release record](release-1.1.4.md) for what shipped in the build and the [submitted listing](app-store-listing.md) for the final title and copy.
+This walkthrough of 1.1.3 predates implementation. The recommendations below reflect the interface and store previews without session analytics or a user study. See the [1.1.4 release record](release-1.1.4.md) for what shipped in the build and the [submitted listing](1.1.4/app-store-listing.md) for the final title and copy.
 
 ## 1. Make the first commitment clear
 

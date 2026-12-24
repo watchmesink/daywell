@@ -1,16 +1,16 @@
-# Daywell App Store release kit
+# App Blocker release kit
 
-This folder contains text ready to enter in Apple Developer and App Store Connect. The public privacy and support pages are in `docs/`. The app icon is already in `App/Assets.xcassets/AppIcon.appiconset/DaywellIcon.png` (1024 × 1024, no alpha channel).
+## Current release
 
-## Current status
+**1.1.5 (13)** uses **Stop Scrolling: App Blocker** in the English (US) listing and **App Blocker** on iPhone. [Release status](release-1.1.5.md) · [Store fields](app-store-listing.md) · [App Review notes](app-review-notes.md) · [Screenshots](screenshots/contact-sheet.png) · [Validation](../docs/VALIDATION.md)
 
-The [next update](next-update/README.md) previews revised setup screens, new artwork and What’s New. The branch keeps the 1.1.4 version settings for local comparison. Assign a new version and build number before uploading a future build.
-
-On December 20, 2026 Apple accepted **1.1.4 (12)** for review. At submission the state was **Waiting for Review** with automatic release after approval. See [the release record](release-1.1.4.md), [App Review](https://appstoreconnect.apple.com/apps/6820666833/distribution/reviewsubmissions/details/abe9eece-89ca-4cb9-9277-9b08befeb31e), [submitted listing](app-store-listing.md), [screenshots](screenshots/contact-sheet.png), [updated support](https://daywell-support.melnikovglebdm.chatgpt.site/support) and [Reddit plan](reddit-1.1.4.md).
+The [support](https://daywell-support.melnikovglebdm.chatgpt.site/support) and [privacy](https://daywell-support.melnikovglebdm.chatgpt.site/privacy) pages retain their original URLs for installed versions. Their source is in `docs/`. The sunset app icon is unchanged.
 
 ## Earlier releases and setup history
 
-The dated notes below describe their respective builds. Use the 1.1.4 record for the current review instructions and artwork.
+Apple released [1.1.4 (12)](release-1.1.4.md) on December 22, 2026. Its [listing](1.1.4/app-store-listing.md), [review notes](1.1.4/app-review-notes.md) and [screenshots](1.1.4/screenshots/contact-sheet.png) are archived together. Media paths in the [submission record](evidence/release-1.1.4-submission.json) are relative to that directory.
+
+The dated notes below describe their respective builds.
 
 - **October 27, 2026:** Version **1.1.1 is live**. The protection-recovery and diagnostic-sharing release **1.1.2 (10)** was uploaded, processed as **VALID**, and **submitted at 16:28:19 UTC (17:28 Berlin time)**. Both the version and submission read back as **Waiting for Review**, with automatic release after approval. All 93 core tests, five audit scenarios, the final simulator sharing/disclosure test, signed archive, and five-bundle IPA/privacy-manifest audit passed. The public privacy policy is updated. Build 9 was superseded before review. [Release notes and evidence](release-1.1.2.md) · [PR #5](https://github.com/watchmesink/daywell/pull/5).
 

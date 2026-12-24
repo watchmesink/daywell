@@ -20,7 +20,7 @@ A simulator build and core tests cannot verify Apple's authorization, callback d
 | Overlap a block and an exhausted limit | The dashboard explains both. Ending one restriction leaves the other in force | Pending |
 | Reopen an unchanged pending edit during an overnight block | Saving again after midnight keeps its original effective time | Pending |
 | Grant / deny permission | Denial shows a recoverable access state; approval permits activation | Pending |
-| Start scheduled window with Daywell closed | Selected apps, sites, and apps/sites in selected categories receive blocking shields | Pending |
+| Start scheduled window with App Blocker closed | Selected apps, sites, and apps/sites in selected categories receive blocking shields | Pending |
 | Category-only / website-only selection | Activation succeeds, rules and usage monitors apply, and choices survive reopening | Pending |
 | Category website shield | Websites within a selected category receive the custom Close-only shield | Pending |
 | Existing installation update | Old app selections, exhausted allowance, and queued changes survive the schema upgrade | Pending |
@@ -36,7 +36,7 @@ A simulator build and core tests cannot verify Apple's authorization, callback d
 | Cancel pending changes | Pending allowance, selections, and schedules clear; immediate additions and stricter rules remain | Pending |
 | Overlapping windows | End of the first window does not unblock while another remains active | Pending |
 | Overnight / midnight | Schedule persists across reset; only the exhausted budget layer resets | Pending |
-| Force-quit Daywell | Scheduled and usage callbacks continue to enforce restrictions | Pending |
+| Force-quit App Blocker | Scheduled and usage callbacks continue to enforce restrictions | Pending |
 | Reboot, then first unlock | Persisted rules and allowance remain; monitor callbacks recover | Pending |
 | Keep dashboard open across a boundary with delayed callbacks | The foreground refresh reconciles schedule/reset protection within its 15-second polling cadence; today's report advances to the new day | Pending |
 | Travel with an exhausted allowance | Dashboard and native shield show the saved reset in the current local time; midnight is promised only when it is the actual next local midnight | Pending |

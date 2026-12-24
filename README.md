@@ -1,25 +1,25 @@
-<img src="docs/assets/icon.png" alt="Daywell icon" width="96">
+<img src="docs/assets/icon.png" alt="App Blocker icon" width="96">
 
-# Daywell
+# Stop Scrolling: App Blocker
 
 <a href="https://buymeacoffee.com/glebmelnikov"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
-**Set your own daily limit for one app or several.**
+**Spend less time on your phone. Set your limits once.**
 
-Daywell is a free, open-source app blocker for iPhone. Choose apps, categories or websites, then set a shared daily limit or block them on a schedule. Apple’s Screen Time APIs apply the rules.
+Choose the apps and websites that keep you scrolling. Set a daily limit, schedule a bedtime block, or use both. Your iPhone repeats the rules automatically through Screen Time. You don’t have to open App Blocker every day.
 
-No subscription, account, analytics, advertising, or server. Built with SwiftUI for iOS 17.4 and later.
+Free and open source for iPhone with iOS 17.4 or later. No subscription, account, analytics, advertising or server.
 
 [Download on the App Store](https://apps.apple.com/app/id6820666833) · [Support](https://daywell-support.melnikovglebdm.chatgpt.site/support) · [Privacy](https://daywell-support.melnikovglebdm.chatgpt.site/privacy) · [Report an issue](https://github.com/watchmesink/daywell/issues)
 
 ## Screenshots
 
-This branch previews the next update with sample selections and activity. [View all five screenshots](publishing/next-update/screenshots/contact-sheet.png) or see [the submitted 1.1.4 screenshots](publishing/screenshots/contact-sheet.png).
+[View all five 1.1.5 screenshots](publishing/screenshots/contact-sheet.png). The examples use sample selections and activity.
 
 <p>
-  <img src="publishing/next-update/screenshots/6.3-inch/02-shared-limit.png" alt="First run explaining that you set the limit and choose one app or several" width="250">
-  <img src="publishing/next-update/screenshots/6.3-inch/05-privacy.png" alt="Set a daily limit or block apps on a schedule before granting Screen Time access" width="250">
-  <img src="publishing/next-update/screenshots/6.3-inch/01-bedtime.png" alt="Dashboard with a custom 45-minute limit and the next scheduled block" width="250">
+  <img src="publishing/screenshots/6.3-inch/01-bedtime.png" alt="Dashboard with the next block at 21:00 and a 45-minute daily limit" width="250">
+  <img src="publishing/screenshots/6.3-inch/02-shared-limit.png" alt="First run showing how time adds up across apps" width="250">
+  <img src="publishing/screenshots/6.3-inch/03-what-to-block.png" alt="Choosing individual apps, categories and websites" width="250">
 </p>
 
 ## Features
@@ -31,7 +31,7 @@ This branch previews the next update with sample selections and activity. [View 
 - See when a rule change will apply before saving it.
 - Keep app selections and activity on your device.
 
-Daywell uses original code and design, built with SwiftUI and Apple's Screen Time APIs. The source and app icon are [MIT licensed](LICENSE).
+App Blocker uses SwiftUI and Apple’s Screen Time APIs. The source and app icon are [MIT licensed](LICENSE).
 
 The ocean-sunset artwork is adapted from [ascii.rest](https://ascii.rest/ocean-sunset/) by bas3line under its MIT license; see [artwork attribution](docs/ARTWORK.md).
 
@@ -60,19 +60,21 @@ A scheduled block applies even if you have time left. The blocking screen offers
 - Today's use includes earlier activity reported by iOS, including activity before initial setup or a monitoring repair.
 - Any installed apps can be selected, including Instagram, TikTok, X, and Threads. Up to seven windows leave enough iOS monitor slots to register a replacement before retiring the previous configuration.
 
-**Platform boundary:** the device owner can bypass protection by uninstalling Daywell or revoking Screen Time access in Settings. App signing must remain valid. iOS controls delivery of monitoring callbacks; blocking and usage reporting can be delayed. This is not an unbreakable device-management lock.
+The device owner can turn off protection by uninstalling App Blocker or revoking Screen Time access in Settings. App signing must remain valid. iOS can delay blocking and usage reports.
 
 If protection behaves unexpectedly, tap **Share problem** at the bottom of the app. Add what happened and share a diagnostic report using the iOS share sheet. Reports include recent blocking events and settings, with selected app and website identities omitted from the automatic logs. Nothing is uploaded automatically.
 
 ## Build and install
 
-Requires macOS, Xcode with the iOS 26.4 SDK or newer, and an iPhone running iOS **17.4 or later**. The project has no third-party runtime dependencies. Version 1.1.4 was built with Xcode 27.3 and XcodeGen 2.45.4.
+Requires macOS, Xcode with the iOS 26.4 SDK or newer, and an iPhone running iOS **17.4 or later**. The project has no third-party runtime dependencies. Version 1.1.5 was built with Xcode 27.3 and XcodeGen 2.45.4.
 
 1. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`.
 2. Set your Apple Developer **Team ID**, a unique bundle prefix, and a matching App Group. The local file is ignored by Git.
 3. Open `Daywell.xcodeproj`, select the **Daywell** scheme and your connected iPhone.
 4. Confirm automatic signing, Family Controls, and the shared App Group on the app and extensions. See [the signing guide](docs/SIGNING.md).
 5. Build and run. Follow [Your starting routine](#your-starting-routine).
+
+The project and scheme keep their original developer names. The Home Screen label is **App Blocker**. The bundle identifiers and App Group are unchanged so updates preserve saved rules.
 
 The checked-in Xcode project can be opened directly. After changing targets or adding source files, regenerate it from `project.yml`:
 

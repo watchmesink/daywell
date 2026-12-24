@@ -32,7 +32,7 @@ App Group storage uses a versioned Codable document, atomic file replacement, an
 
 Schema version 3 stores separate application, category, and web-domain arrays for active, staged, and pending selections. `pendingSelection` replaces the app-only pending field. Version 1 documents with a single app token and version 2 app arrays, including their queued changes, are read and upgraded on the next write. Versions 1 and 2 retain their existing apps, exhausted cycles, and deadlines. Optional `pendingWindows` stores a queued schedule and its effective date; documents without this field still decode. The App Group file path is unchanged so an installed build keeps its saved protection.
 
-The app's display name, project, and scheme are Daywell. Bundle IDs, the App Group ID, monitor names, and named settings stores retain their original `InstaBlock` / `instablock` identifiers so an installed build can update in place and keep its saved protection. These identifiers are implementation details, not user-facing branding.
+The app appears as App Blocker on iPhone. The Xcode project and scheme remain Daywell. Bundle IDs, the App Group ID, monitor names, and named settings stores retain their original `InstaBlock` / `instablock` identifiers so an installed build can update in place and keep its saved protection. The App Group lookup key and Device Activity report contexts are also unchanged.
 
 A second, nonblocking operation lock serializes monitor changes. API registration happens outside the state-file lock so a synchronously delivered callback can persist its result without deadlocking. Callbacks do not wait for the operation lock.
 

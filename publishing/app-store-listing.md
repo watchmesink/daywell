@@ -1,80 +1,83 @@
-# Daywell 1.1.4 · English (US)
+# Stop Scrolling: App Blocker · 1.1.5 · English (US)
 
-[App Store Connect](https://appstoreconnect.apple.com/apps/6820666833/distribution/ios/version/inflight) · [App Review notes](app-review-notes.md) · [Screenshot preview](screenshots/contact-sheet.png)
+[App Review receipt](https://appstoreconnect.apple.com/apps/6820666833/distribution/reviewsubmissions/details/42adf970-6b33-4142-97bb-ca0547dae68e) · [Review notes](app-review-notes.md) · [Screenshot preview](screenshots/contact-sheet.png) · [Previous listing](1.1.4/app-store-listing.md)
 
 ## Name
 
-Daywell: Stop Scrolling
+Stop Scrolling: App Blocker
 
 ## Subtitle
 
-App Blocker with Daily Limits
+Screen Time Limits & Schedules
 
 ## Promotional text
 
-You opened an app to reply to a friend. Twenty minutes later, you’re still scrolling. Set your own daily limit for one app or several, or block them at bedtime.
+You meant to check one message. Now it’s midnight. Pick the apps that keep you scrolling, set a bedtime block once, and let your iPhone repeat it every night.
 
 ## Keywords
 
-screen time,website,schedule,focus,social media,study,bedtime,doomscrolling,digital detox,control
+doomscrolling,social media,focus,website,bedtime,study,phone,digital detox,distractions,usage,daily
 
 ## Description
 
-Choose one app or several and decide how much time you want to spend on them each day. You can include websites and whole categories too.
+Spend less time on your phone with a daily limit for the apps you scroll through most. Set it once and your iPhone applies it every day. You don’t need to open App Blocker each morning.
 
-Only time in your selection counts. If you pick several apps, they share one daily limit. Switch from one to another with five minutes left and you still have five minutes.
+One limit, even when you switch apps
 
-When time runs out, Daywell blocks everything you picked until the daily reset. There’s no skip button.
+Pick one app or share a limit across several apps, websites or whole categories. Say you allow 30 minutes a day for social media. After 20 minutes in one app, you have 10 minutes left to use in any of them. Switching apps won’t restart the clock.
 
-Want to stay off your phone at bedtime? Choose the hours you want those apps blocked. You can use a schedule on its own or combine it with your daily limit.
+When time runs out, iOS blocks everything you picked until the next daily reset. There’s no skip button. Blocking covers the whole app, including messages.
 
-Getting started
+Keep bedtime, mornings or study time clear
 
-• Pick a preset or type your own number of minutes. You can also schedule up to seven blocks a day.
-• Give Daywell Screen Time access. Expand a category in Apple’s picker to choose individual apps or websites.
-• Review your choices before you turn on blocking. Earlier use today may count.
+Choose when a block starts and ends, even if it runs overnight. Set up to seven blocks a day. Use a schedule on its own or combine it with a daily limit. A scheduled block still applies when you have minutes left.
 
-The dashboard shows your next block and how much time you’ve spent on your selection. You can also compare today’s total iPhone screen time with your average over the previous seven days.
+Set up once
+
+• Choose a preset or enter your own number of minutes.
+• Allow Screen Time access, then pick apps and websites in Apple’s picker. Expand a category to choose individual apps.
+• Review your choices and turn on protection. Earlier use today may count.
+
+When you want to check in, see how much time you’ve spent on your selection and compare your total iPhone screen time with your seven-day average.
 
 Changing your rules
 
-You can lower a limit or add an app right away. Raising or removing a limit takes effect at the next daily reset. Removing an app or shortening a block waits until the reset and the end of any block that spans it. Check Upcoming changes to see the exact time or cancel a pending edit.
+Lower a limit or add an app right away. If you raise or remove an active limit, the change takes effect at the next daily reset. Removing an app or shortening a block also waits until then, or until an overnight block ends if it runs past the reset. Under Upcoming changes, you can see when each edit takes effect or cancel all pending changes.
 
 Privacy
 
-Daywell is free and open source. There are no accounts, subscriptions, in-app purchases, ads or trackers. Your rules stay on your iPhone. If something goes wrong, you choose whether to share a diagnostic report.
+Your rules and activity stay on your iPhone. No account, subscription, in-app purchases, ads or trackers. The code is open source. You choose whether to share a problem report.
 
-Requires iOS 17.4 or later and Screen Time access. iOS can delay usage reports and blocking. You can turn off access in Settings or uninstall Daywell.
+Requires iOS 17.4 or later and Screen Time access. iOS can delay reports and blocking. You can turn off access in Settings or uninstall the app.
 
 ## What’s New
 
-New to Daywell? Walk through an example, then set your own daily limit for one app or several. You can also use a schedule on its own. Review your choices before blocking starts.
+Look for App Blocker on your Home Screen. The icon is the same, and your saved limits and schedules carry over. There’s no need to set them up again.
 
-The dashboard now shows when your next block starts or ends. When you edit a rule, you can see when the change will take effect.
+The first screen now shows how to choose your own limit for one app or several. We also made times easier to read at larger text sizes and fixed a message that could make apps look blocked when Screen Time access was off.
 
-We fixed a bug that could postpone an overnight change by a day if you saved it again after midnight. We also fixed reset times and weekly comparisons in time zones that skip midnight.
+## Other fields
+
+- Copyright — 2026 App Blocker contributors
+- Support — https://daywell-support.melnikovglebdm.chatgpt.site/support
+- Privacy policy — [original URL](https://daywell-support.tunedtoast2.chatgpt.site/privacy.html) redirects to the [current policy](https://daywell-support.melnikovglebdm.chatgpt.site/privacy).
+
+The published URLs stay the same so people with older versions can still reach both pages.
 
 ## Screenshots
 
-Upload the five numbered PNGs from each display folder in order. The contact sheet is a preview only.
+Upload the five numbered PNGs in each of the [1206 × 2622](screenshots/6.3-inch/) and [1320 × 2868](screenshots/6.9-inch/) sets. The contact sheet is for preview only. The first three show a nightly block, the daily limit across apps and the selection editor. The last two show usage and the Screen Time disclosure. Captures use the app’s SwiftUI views with sample activity.
 
-| Position | User question | Screen |
-| --- | --- | --- |
-| 01 | Can I stop scrolling at bedtime? | Dark dashboard with the next block at 21:00 |
-| 02 | Does switching apps start a new timer? | First-run example with 20 minutes used and 10 left |
-| 03 | What can I block? | Selection editor with three sample categories |
-| 04 | How much time have I spent? | Selected activity and total iPhone screen time with a seven-day comparison |
-| 05 | Do I need an account? | Rules and the Screen Time disclosure |
-
-The [medium](screenshots/6.3-inch/) and [large](screenshots/6.9-inch/) sets are 1206 × 2622 and 1320 × 2868. The preview target uses the app’s SwiftUI views with sample data. No personal activity is depicted. The [original UX walkthrough](ux-review.md) records the starting point and measurement plan.
-
-To reproduce the submitted layout, use the [1.1.4 branch](https://github.com/watchmesink/daywell/tree/codex/release-1.1.4) on a Mac with Xcode, XcodeGen and an iPhone 17 Pro simulator at 1206 × 2622. The script on the follow-up branch builds the [next update](next-update/README.md) in a separate folder.
+Regenerate both sets on an iPhone 17 Pro simulator from the repository root.
 
 ```sh
 DEVICE="<dedicated simulator UDID>" bash scripts/make-store-captures.sh
 swift scripts/make-store-screenshots.swift
+python3 -I scripts/check-store.py
 ```
 
-## Other details
+## Listing decisions
 
-The Home Screen name remains Daywell. The category is Productivity. The version links directly to the updated [support page](https://daywell-support.melnikovglebdm.chatgpt.site/support). The existing [privacy policy URL](https://daywell-support.tunedtoast2.chatgpt.site/privacy.html) redirects to the unchanged privacy page. Apple’s Asset Library names the new files with a `114-` prefix to distinguish them from the earlier draft.
+The name pairs the problem with the tool people can look for. The subtitle spends all 30 characters on the two ways to reduce screen time. The 99-byte keyword field adds situations and related searches without repeating the name, subtitle or Productivity category. The opening copy explains that limits repeat without daily check-ins. The Home Screen and Settings use the shorter **App Blocker**.
+
+Apple describes how [search relevance](https://developer.apple.com/app-store/search/) and [product page fields](https://developer.apple.com/app-store/product-page/) work. Compare unique App Store Search impressions, product page views and first-time downloads over two complete 14-day periods before and after the public release. Exclude release day and keep the storefront filter consistent. Check first-time downloads per 1,000 unique search impressions alongside the totals. Note holiday traffic, the December 22 update and any paid campaigns when interpreting the results. The changes to text and screenshots went out together, so a change in downloads cannot isolate the effect of the name. Daily launches matter less here because the rules run automatically.

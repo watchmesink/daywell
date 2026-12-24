@@ -1,0 +1,23 @@
+{
+  "publishedAt": "2026-12-24T13:43:46.261280+00:00",
+  "projectId": "appgprj_6ac7e46400e48191b014440cceb32af2",
+  "siteVersion": 10,
+  "sourceCommit": "9c153b1f86d73572a73237515cf6e8171cbca2b0",
+  "deploymentId": "appgdep_6b2d218998e48191b92a6f1521d7d9ce",
+  "status": "succeeded",
+  "scope": "Updated the home, support and privacy pages to explain the new name, automatic daily limits and repeating schedules. Preserved the original addresses and privacy practices.",
+  "url": "https://daywell-support.melnikovglebdm.chatgpt.site/support",
+  "compatibility": {
+    "originalSupportURL": "https://daywell-support.tunedtoast2.chatgpt.site/support.html",
+    "originalPrivacyURL": "https://daywell-support.tunedtoast2.chatgpt.site/privacy.html",
+    "supportHTTP": 200,
+    "privacyHTTP": 200,
+    "redirectedHost": "https://daywell-support.melnikovglebdm.chatgpt.site",
+    "mainContentMatchesRepository": true
+  },
+  "viewportWidthsChecked": [
+    320,
+    375,
+    430
+  ]
+}

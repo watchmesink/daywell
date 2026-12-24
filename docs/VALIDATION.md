@@ -1,10 +1,29 @@
 # Validation results
 
-The [post-submission accessibility review](ACCESSIBILITY.md) compares build 12 with the follow-up, including the pending-removal wording, remaining audit findings and screenshots at the largest text size.
+## App Blocker 1.1.5 (13) · December 24, 2026
 
-## Follow-up · Custom minutes and selection size
+The [release record](../publishing/release-1.1.5.md) links the submission receipt, screenshots and export audit. Xcode 27.3 (27C47), XcodeGen 2.45.4 and iOS 27.3 simulators were used for this release.
 
-The [next update](../publishing/next-update/README.md) explains the choices before showing the example. No apps are preselected. The rules engine is unchanged from the submitted build.
+| Check | Result |
+| --- | --- |
+| BlockingCore | All 108 tests passed in both Debug and Release. The optimized run checked 10,000 seeded schedules and edits, plus 3,544 local-day boundaries across 443 time zones. |
+| Recovery | Five scenarios passed with simulated clocks and drivers, including delayed callbacks, interrupted updates and time zone changes. |
+| Interface | All 15 tests passed on an iPhone 17 Pro in light mode and again on an iPhone SE (3rd generation) in dark mode. The suite uses both the Release app and a separate app with sample activity. |
+| Upgrade from 1.1.4 (12) | The iPhone 16 simulator kept the 17-minute limit and 22:00–07:00 block across installation and two launches. The stored document matched byte for byte. The installed name changed to App Blocker. |
+| Upgrade from 1.1.3 (11) | A second iPhone 16 simulator upgraded directly to 1.1.5. The 17-minute limit and 12:00–13:00 block appeared on both launches. The draft again matched byte for byte. |
+| Saved selection without access | A separate 1.1.3 sample with pending changes stayed intact. The dashboard showed that blocking was off, and the original draft was restored. |
+| Signed export | All five bundles passed signature, version, name, distribution profile, Family Controls, App Group, privacy manifest and iPhone-only checks. |
+| Store and web | All ten screenshots passed size, RGB and visible text checks. Both sets were read back in order. Public support and privacy links, including earlier URLs, returned the expected content. Layout was checked at 320, 375 and 430 CSS pixels. |
+
+Run `python3 -I scripts/check-store.py` from the repository root to verify the listing limits, keyword overlap, current names and PNG headers. The [upgrade suite](../Tests/UpgradeUITests/UpgradeChecks.swift) runs with a clean simulator and two Release apps. Real Screen Time authorization, selection tokens, callbacks and shields still need a [physical iPhone](DEVICE_VALIDATION.md).
+
+### Changes since 1.1.4
+
+The [accessibility review](ACCESSIBILITY.md) compares build 12 with the follow-up, including the pending-removal wording, remaining audit findings and screenshots at the largest text size.
+
+### Custom minutes and selection size
+
+The [1.1.5 update](../publishing/app-store-listing.md) explains the choices before showing the example. No apps are preselected. The blocking rules are unchanged from 1.1.4. The images below show the setup checks before the rename.
 
 | First screen on an iPhone SE | 17 minutes for one app | 25 minutes for three apps |
 | --- | --- | --- |
@@ -13,11 +32,7 @@ The [next update](../publishing/next-update/README.md) explains the choices befo
 During testing, the extra sentence pushed the first button below the fold on the SE. The compact artwork now leaves the entire button visible at the standard text size. Review and dashboard copy distinguish a single app or website from a shared limit. A whole category always uses the shared explanation.
 
 - [Selection tests](../Tests/BlockingCoreTests/SelectionTests.swift) cover every pairing of 1, 2, 3, 10 and 50 apps with 1, 17, 25, 30, 65 and 1,440 minutes. Each of the 30 cases produced no monitor before selection, one budget monitor for the current day covering precisely the selected apps, and a fresh allowance at the next reset after a simulated threshold event. A separate boundary check accepted 50 apps, 50 websites and 50 categories together. A 51st item of any one type was rejected.
-- All 108 core tests passed in both Debug and Release. The optimized run included 10,000 schedule and edit scenarios and 3,544 local-day boundaries across 443 time zones.
 - The [user interface tests](../Tests/DaywellUITests/SetupTests.swift) type custom values, choose one sample app for 17 minutes or three for 25, and check both the review screen and the dashboard. The simulator fixture supplies the picker and synthetic selections. The first screen and custom-minute editor also run in the Release app.
-- All three [upgrade checks](../Tests/UpgradeUITests/UpgradeChecks.swift) passed on an independent iPhone 16 simulator. The follow-up still uses the local 1.1.4 (12) version settings. It is separate from the archive sent to Apple.
-
-The earlier results below refer to the submitted build. Real authorization, selection and blocking still need a [physical iPhone](DEVICE_VALIDATION.md).
 
 ## Daywell 1.1.4 (12) · December 20, 2026
 

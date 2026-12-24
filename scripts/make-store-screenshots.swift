@@ -1,12 +1,12 @@
 // Run from the project root on macOS with Swift. The input PNGs are full,
-// unretouched Daywell store-preview captures, with sample Screen Time data.
+// unretouched store-preview captures, with sample Screen Time data.
 import AppKit
 import UniformTypeIdentifiers
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let inputs = root.appendingPathComponent("build/store-captures")
-// Keep the verified 1.1.4 submission and its checksums intact.
-let output = root.appendingPathComponent("publishing/next-update/screenshots")
+// Older releases keep their own copies in versioned directories.
+let output = root.appendingPathComponent("publishing/screenshots")
 let rgb = CGColorSpace(name: CGColorSpace.sRGB)!
 let sizes = [("6.3-inch", 1206, 2622), ("6.9-inch", 1320, 2868)]
 
@@ -19,7 +19,7 @@ struct Slide {
 let slides = [
     Slide(name: "01-bedtime", source: "dashboard-dark",
           headline: "Stop scrolling", accent: "at bedtime.",
-          detail: "Block apps on a schedule.\nNo skip button.",
+          detail: "Pick the apps and hours once.\nThe block repeats every night.",
           sky: [0x17142e, 0x332045, 0xc06365, 0x462947, 0x151326], highlight: 0xffc28c),
     Slide(name: "02-shared-limit", source: "setup-light",
           headline: "One app", accent: "or several.",
@@ -35,7 +35,7 @@ let slides = [
           sky: [0xfff4e3, 0xffe7d0, 0xffc498, 0xe2b4b1, 0xb9a6c4], highlight: 0x963c2b),
     Slide(name: "05-privacy", source: "rules-dark",
           headline: "No account.", accent: "No tracking.",
-          detail: "Daywell stores your rules\non your iPhone.",
+          detail: "Your rules and activity\nstay on your iPhone.",
           sky: [0x17142e, 0x312554, 0x9076af, 0x583f71, 0x1e1837], highlight: 0xf7c09f)
 ]
 
@@ -101,7 +101,7 @@ func compose(_ slide: Slide, _ screen: CGImage, width: Int, height: Int) -> CGIm
                               locations: [0, 0.22, 0.43, 0.60, 1])!
     c.drawLinearGradient(gradient, start: CGPoint(x: 603, y: 2622), end: CGPoint(x: 603, y: 0),
                          options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-    // A band of dots echoes the pixel grid in Daywell's ocean artwork.
+    // A band of dots echoes the pixel grid in the ocean artwork.
     for y in stride(from: 530, to: 1800, by: 14) {
         let radius = 4.7 * pow(max(0, 1 - abs(CGFloat(y) - 1090) / 555), 1.6)
         c.setFillColor(color(slide.dark ? 0xffd5a5 : 0xffffff, alpha: 0.44))

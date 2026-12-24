@@ -18,7 +18,7 @@ The [implementation](https://github.com/watchmesink/daywell/commit/47ea0289e8d38
 
 Xcode uploaded from that archive with build-number management disabled. It reported success at 13:32:42 UTC. The audit checksum identifies the separately exported local IPA. Apple made build 12 selectable, the saved build was read back after a reload and the submission receipt confirmed 1.1.4 (12).
 
-The [US listing](app-store-listing.md) uses **Daywell: Stop Scrolling** and **App Blocker with Daily Limits**. The Home Screen icon still says Daywell. The five [screenshots](screenshots/contact-sheet.png) appear in order for both medium and large Dynamic Island displays. They use illustrative data. The [reviewer notes](app-review-notes.md) include first-install and existing-user steps.
+The [US listing](1.1.4/app-store-listing.md) uses **Daywell: Stop Scrolling** and **App Blocker with Daily Limits**. The Home Screen icon still says Daywell. The five [screenshots](1.1.4/screenshots/contact-sheet.png) appear in order for both medium and large Dynamic Island displays. They use illustrative data. The [reviewer notes](1.1.4/app-review-notes.md) include first-install and existing-user steps.
 
 At 22:16 UTC on December 20, a fresh read of App Store Connect confirmed the revised promotional text, description and What’s New. All three explain that people set their own time for one app or several. Apple still showed **1.1.4 Waiting for Review** with build 12. The second submitted screenshot and the first screen in build 12 show a 30-minute example with two apps. The review was left in place.
 
@@ -28,4 +28,4 @@ The [upgrade checks](../docs/VALIDATION.md) found one wording issue after submis
 
 ## After review
 
-Use the [Reddit plan](reddit-1.1.4.md) once the version is available to install. No posts or comments were sent. Check the [physical-device checklist](../docs/DEVICE_VALIDATION.md) separately from the simulator results.
+Apple released this version on December 22, 2026 at 19:40 UTC. The [Reddit plan](reddit-1.1.4.md) remains a draft. No posts or comments were sent. Check the [physical-device checklist](../docs/DEVICE_VALIDATION.md) separately from the simulator results.

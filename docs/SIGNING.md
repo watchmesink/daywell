@@ -2,7 +2,7 @@
 
 ## Personal development build
 
-Use a paid Apple Developer membership that supports the Family Controls capability. Daywell itself has no subscription; Apple's developer membership and provisioning are separate requirements for installing your own build.
+Use a paid Apple Developer membership that supports the Family Controls capability. App Blocker has no subscription. Apple's developer membership and provisioning are separate requirements for installing your own build.
 
 1. Sign into Xcode under **Xcode → Settings → Accounts**.
 2. Find the membership's Team ID in your Apple Developer account. A certificate's personal identifier is not necessarily the Team ID.
@@ -17,13 +17,13 @@ Use a paid Apple Developer membership that supports the Family Controls capabili
 6. Connect and unlock the iPhone, trust the Mac, and enable **Settings → Privacy & Security → Developer Mode** if required.
 7. Choose the Daywell scheme and the iPhone destination, then Run.
 
-The bundle IDs derive from `BUNDLE_ID_PREFIX`; the main ID remains `<prefix>.InstaBlock`, with an extension suffix for each extension. The App Group also retains its original `InstaBlock` suffix. These identifiers let Daywell replace an earlier install without losing its saved rules or leaving old Screen Time restrictions behind. `APP_GROUP_IDENTIFIER` is passed both to entitlements and to the runtime Info plist. Changing only one will break shared storage.
+The bundle IDs derive from `BUNDLE_ID_PREFIX`; the main ID remains `<prefix>.InstaBlock`, with an extension suffix for each extension. The App Group also retains its original `InstaBlock` suffix. These identifiers let App Blocker replace an earlier install without losing its saved rules or leaving old Screen Time restrictions behind. `APP_GROUP_IDENTIFIER` is passed both to entitlements and to the runtime Info plist. Changing only one will break shared storage.
 
 Do not commit certificates, provisioning profiles, signing secrets, or `Local.xcconfig`. Regenerating the project preserves the local configuration.
 
 For simulator interface checks, use Xcode's normal simulator signing or `CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-`. Installing a build made with `CODE_SIGNING_ALLOWED=NO` omits its App Group entitlement and can produce a shared-storage error. Unsigned builds are compilation checks, not runnable entitlement checks.
 
-Before reusing a simulator, check for earlier Daywell builds with a different bundle prefix. For example, `org.opensource.InstaBlock` and `dev.glebmelnikov.InstaBlock` install as separate apps despite sharing the Daywell name and icon. Category shields owned by one can cover the other. Installing or launching the new bundle does not replace the old app or retire its restrictions. Use an isolated development simulator or back up and remove the obsolete simulator installation before testing. A shield displaying “Daywell can wait” does not by itself identify which installation owns it; check the shield extension's bundle identifier in the simulator system log.
+Before reusing a simulator, check for earlier builds with a different bundle prefix. For example, `org.opensource.InstaBlock` and `dev.glebmelnikov.InstaBlock` install as separate apps despite sharing the same icon. Category shields owned by one can cover the other. Installing or launching the new bundle does not replace the old app or retire its restrictions. Use an isolated development simulator or back up and remove the obsolete simulator installation before testing. A shield displaying “App Blocker can wait” does not by itself identify which installation owns it; check the shield extension's bundle identifier in the simulator system log.
 
 ## First launch
 
